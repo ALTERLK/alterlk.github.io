@@ -1,31 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
   <id>https://alterlk.github.io/feed.xml</id><title>ALTERLK · Notes</title>
-  <updated>2026-12-27T14:07:48Z</updated><author><name>ALTERLK</name></author>
+  <updated>2026-12-27T14:22:40Z</updated><author><name>ALTERLK</name></author>
   <link href="https://alterlk.github.io/feed.xml" rel="self"/><link href="https://alterlk.github.io/"/>
   <entry>
     <id>https://alterlk.github.io/notes/keelson/</id><title>What /undo actually restored</title>
-    <updated>2026-12-27T14:07:48Z</updated><link href="https://alterlk.github.io/notes/keelson/"/>
+    <updated>2026-12-27T14:22:40Z</updated><link href="https://alterlk.github.io/notes/keelson/"/>
+    <link rel="replies" type="text/html" hreflang="en" href="https://github.com/PowerShell/PowerShell/discussions/28694"/>
     <summary>Halfway through a coding session, the agent tried to inspect its own diff. Git had nothing to show. The folder had never been a repository.</summary>
   </entry>
   <entry>
     <id>https://alterlk.github.io/notes/cortex/</id><title>When a rewrite loses the right page</title>
-    <updated>2026-12-27T14:07:48Z</updated><link href="https://alterlk.github.io/notes/cortex/"/>
+    <updated>2026-12-27T14:22:40Z</updated><link href="https://alterlk.github.io/notes/cortex/"/>
+    <link rel="replies" type="text/html" hreflang="en" href="https://github.com/orgs/qdrant/discussions/12415"/>
     <summary>“Is that version the OpenAPI version?” In the previous turn, someone had set version=&quot;2.5.0&quot; in FastAPI. Without that context, “that version” could mean several things.</summary>
   </entry>
   <entry>
     <id>https://alterlk.github.io/notes/viewtrace/</id><title>The camera that never took a photo</title>
-    <updated>2026-12-27T14:07:48Z</updated><link href="https://alterlk.github.io/notes/viewtrace/"/>
+    <updated>2026-12-27T14:22:40Z</updated><link href="https://alterlk.github.io/notes/viewtrace/"/>
+    <link rel="replies" type="text/html" hreflang="en" href="https://github.com/microsoft/AirSim/discussions/9844"/>
     <summary>I have a picture from a camera that never pressed the shutter. The harness saves what the model sees before every decision. A saved view and a submitted photo are two different events.</summary>
   </entry>
   <entry>
     <id>https://alterlk.github.io/notes/deskroute/</id><title>The 2.27 seconds behind request #489</title>
-    <updated>2026-12-27T14:07:48Z</updated><link href="https://alterlk.github.io/notes/deskroute/"/>
+    <updated>2026-12-27T14:22:40Z</updated><link href="https://alterlk.github.io/notes/deskroute/"/>
+    <link rel="replies" type="text/html" hreflang="zh" href="https://github.com/QwenLM/Qwen3/discussions/1965"/>
     <summary>I scheduled two requests 78 milliseconds apart. Request #489 took 2.27 seconds with a retry. The next one took 50 milliseconds on its first attempt.</summary>
   </entry>
   <entry>
     <id>https://alterlk.github.io/notes/case-link/</id><title>Which ticket gets a second look?</title>
-    <updated>2026-12-27T14:07:48Z</updated><link href="https://alterlk.github.io/notes/case-link/"/>
+    <updated>2026-12-27T14:22:40Z</updated><link href="https://alterlk.github.io/notes/case-link/"/>
+    <link rel="replies" type="text/html" hreflang="en" href="https://github.com/fastapi/fastapi/discussions/17038"/>
     <summary>A CSV export for April stops on the 29th. An older issue says the export worker treated the end date as midnight. I’d want to know whether both reports use the same export path before linking them.</summary>
   </entry>
 </feed>

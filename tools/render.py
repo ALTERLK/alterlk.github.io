@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROFILE = GITHUB.rstrip('/')
 LANGS = ('en', 'zh')
 FILES = {}
-STAMP = '2026-12-27T14:07:48Z'
+STAMP = '2026-12-27T14:22:40Z'
 
 
 def lang_path(i):
@@ -233,6 +233,10 @@ def article(key,i):
     heading=p['title'][i]
     info=p['evidence']
     material=link(GITHUB+key+'/blob/main/'+info[2],info[i],'',True)
+    forum, language, thread = p['discussion']
+    message = (f'{forum} discussion', f'{forum} 社区讨论')[i]
+    if language != LANGS[i]:
+        message += (' (中文)', '（英文）')[i]
     idx=list(PROJECTS)
     more=idx[(idx.index(key)+1)%len(idx)]
     clip=''
@@ -252,7 +256,7 @@ def article(key,i):
           {content}
           {clip}
         </div>
-        <p class="source">{link(GITHUB+key,('Source on GitHub','GitHub 源码')[i],'',True)}</p>
+        <div class="source">{link(GITHUB+key,('Source on GitHub','GitHub 源码')[i],'',True)}{link(thread,message,'',True)}</div>
         <div class="next"><span>{('Next','下一篇')[i]}</span>{link(note_path(more,i),PROJECTS[more]['title'][i]+' →')}</div>
       </article>'''
     return layout(i,heading+' · '+p['name']+' · ALTERLK',p['summary'][i],key,body)
@@ -266,6 +270,7 @@ def feed(i):
         entries.append(f'''  <entry>
     <id>{linkto}</id><title>{escape(v["title"][i])}</title>
     <updated>{STAMP}</updated><link href="{linkto}"/>
+    <link rel="replies" type="text/html" hreflang="{v['discussion'][1]}" href="{v['discussion'][2]}"/>
     <summary>{escape(v["lead"][i])}</summary>
   </entry>''')
     return f'''<?xml version="1.0" encoding="UTF-8"?>

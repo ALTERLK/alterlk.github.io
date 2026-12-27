@@ -5,6 +5,7 @@ PAGES = 'https://alterlk.github.io/'
 # Each entry pairs a replay with a primary artifact. Text is English, then Chinese.
 PROJECTS = {
     'keelson': {
+        'discussion': ('PowerShell', 'en', 'https://github.com/PowerShell/PowerShell/discussions/28694'),
         'name': 'Keelson',
         'stack': 'Python · PowerShell',
         'demo': '?lang={lang}&trace=04-undo-shell#/console',
@@ -32,6 +33,7 @@ PROJECTS = {
         'video': ('The 23.85-second trace, annotated in 32 seconds. Silent.', '原始运行历时 23.85 秒。这里加了说明字幕，全长 32 秒，无声。'),
     },
     'cortex': {
+        'discussion': ('Qdrant', 'en', 'https://github.com/orgs/qdrant/discussions/12415'),
         'name': 'Cortex',
         'stack': 'Python · Qdrant · TypeScript',
         'demo': '#q=u044&stage=1',
@@ -60,6 +62,7 @@ PROJECTS = {
         'evidence': ('Evaluation notes', '评测方法和限制', 'docs/evaluation.md'),
     },
     'viewtrace': {
+        'discussion': ('AirSim', 'en', 'https://github.com/microsoft/AirSim/discussions/9844'),
         'name': 'ViewTrace',
         'stack': 'Python · C++ · Unreal Engine',
         'demo': '#case=t066-0&decision=1',
@@ -90,6 +93,7 @@ PROJECTS = {
         'evidence': ('All 256 pairs', '全部 256 组对照', 'results/test/paired.csv'),
     },
     'deskroute': {
+        'discussion': ('Qwen', 'zh', 'https://github.com/QwenLM/Qwen3/discussions/1965'),
         'name':'DeskRoute',
         'stack':'Python · vLLM · Ray',
         'demo':'',
@@ -118,6 +122,7 @@ PROJECTS = {
         'evidence':('Client event log','客户端逐条记录','reports/continuous.csv'),
     },
     'case-link': {
+        'discussion': ('FastAPI', 'en', 'https://github.com/fastapi/fastapi/discussions/17038'),
         'name':'Case Link',
         'stack':'Python · FastAPI · SQLite',
         'demo':'',
