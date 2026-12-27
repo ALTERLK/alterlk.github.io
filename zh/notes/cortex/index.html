@@ -7,7 +7,7 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
   <title>改写之后，下一道题的来源丢了 · Cortex · ALTERLK</title>
-  <meta name="description" content="用来排查文档检索问题。我可以沿着四个阶段追踪一篇指南，看到它从哪一步开始掉出前五。">
+  <meta name="description" content="我用 Cortex 对照同一个问题在四种检索配置下的结果，再点开引用核对原文。">
   <link rel="canonical" href="https://alterlk.github.io/zh/notes/cortex/">
   <link rel="alternate" hreflang="en" href="https://alterlk.github.io/notes/cortex/">
   <link rel="alternate" hreflang="zh-CN" href="https://alterlk.github.io/zh/notes/cortex/">
@@ -20,13 +20,13 @@
   <meta property="og:type" content="article">
   <meta property="og:title" content="改写之后，下一道题的来源丢了 · Cortex · ALTERLK">
   <meta property="og:url" content="https://alterlk.github.io/zh/notes/cortex/">
-  <meta property="og:description" content="用来排查文档检索问题。我可以沿着四个阶段追踪一篇指南，看到它从哪一步开始掉出前五。">
+  <meta property="og:description" content="我用 Cortex 对照同一个问题在四种检索配置下的结果，再点开引用核对原文。">
   <meta property="og:image" content="https://alterlk.github.io/assets/cards/cortex-zh.png">
   <meta property="og:image:width" content="1600">
   <meta property="og:image:height" content="900">
   <meta property="og:image:alt" content="改写之后，下一道题的来源丢了 · Cortex · ALTERLK">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://alterlk.github.io/zh/notes/cortex/","name":"改写之后，下一道题的来源丢了 · Cortex · ALTERLK","description":"用来排查文档检索问题。我可以沿着四个阶段追踪一篇指南，看到它从哪一步开始掉出前五。","inLanguage":"zh-CN","image":"https://alterlk.github.io/assets/cards/cortex-zh.png","headline":"改写之后，下一道题的来源丢了","author":{"@type":"Person","name":"ALTERLK","url":"https://alterlk.github.io/","sameAs":["https://github.com/ALTERLK"]},"datePublished":"2026-12-27","about":{"@type":"SoftwareSourceCode","name":"Cortex","codeRepository":"https://github.com/ALTERLK/cortex"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://alterlk.github.io/zh/notes/cortex/","name":"改写之后，下一道题的来源丢了 · Cortex · ALTERLK","description":"我用 Cortex 对照同一个问题在四种检索配置下的结果，再点开引用核对原文。","inLanguage":"zh-CN","image":"https://alterlk.github.io/assets/cards/cortex-zh.png","headline":"改写之后，下一道题的来源丢了","author":{"@type":"Person","name":"ALTERLK","url":"https://alterlk.github.io/","sameAs":["https://github.com/ALTERLK"]},"datePublished":"2026-12-27","about":{"@type":"SoftwareSourceCode","name":"Cortex","codeRepository":"https://github.com/ALTERLK/cortex"}}</script>
 
 </head>
 <body>
@@ -48,12 +48,12 @@
         <p class="lead">“这是 OpenAPI 的版本号吗？”上一句说的是 FastAPI 中的 version=&quot;2.5.0&quot;。如果只看这句追问，很难知道“这”指什么。</p>
         <div class="refs"><a href="https://alterlk.github.io/cortex/#q=u044&amp;stage=1" class="">对照检索片段<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/ALTERLK/cortex/blob/main/docs/evaluation.md" class="">评测方法和限制<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
         <div class="copy">
-          <p>这里设置的是应用自己的版本号。知道答案后，我把文档里解释这一点的那篇指南找出来，逐步追它的排名。前两次检索都没进前五，重排后排第四，改写后排第一。</p>
+          <p>这里填的是应用自己的版本号。解释这一区别的指南，在向量检索和混合检索里都没进前五。加上重排，它排第四。再开启追问改写，它排第一。</p>
           <div class="data" role="region" aria-label="结果" tabindex="0"><table><thead><tr><th scope="col">追问</th><th scope="col">向量</th><th scope="col">混合</th><th scope="col">重排</th><th scope="col">改写</th></tr></thead><tbody><tr><th scope="row">u044 · 版本号</th><td>—</td><td>—</td><td>4</td><td>1</td></tr><tr><th scope="row">u045 · 日期格式</th><td>1</td><td>1</td><td>1</td><td>—</td></tr></tbody></table></div>
           <p class="caption">数字是首个标注来源的名次。横线表示前五条里没有标注来源。</p>
           <h2>再往下看一行</h2>
           <p>下一道题问的是请求和响应里的 datetime 用什么格式。这次指南本来就排在第一。改写后，两篇可接受的来源都没出现在前五。</p>
-          <p>我把这两题放在一起，方便看清总分提高时可能丢掉的东西。这张表只追踪文档排名。回答有没有用，还得把回答和引用原文放在一起读。</p>
+          <p>50 道追问里，开启改写后，前五命中数从 37 道升到了 48 道。偏偏在 u045 这道题上，我会选原来的回答。它写明了 ISO 8601 格式，还给了例子。改写后的回答却说文档里没有说明。</p>
           <p><a href="https://alterlk.github.io/cortex/#q=u045&amp;stage=4" class="">打开 u045 改写后的检索结果<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></p>
 
         </div>

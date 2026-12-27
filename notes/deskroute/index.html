@@ -45,15 +45,15 @@
       <article class="note">
         <p class="crumb"><a href="/#notes" class="">← Notes</a> <span>/</span> DeskRoute</p>
         <h1>The 2.27 seconds behind request #489</h1>
-        <p class="lead">Two requests arrived 78 milliseconds apart. The later one finished while the earlier one was still waiting for a retry.</p>
+        <p class="lead">I scheduled two requests 78 milliseconds apart. Request #489 took 2.27 seconds with a retry. The next one took 50 milliseconds on its first attempt.</p>
         <div class="refs"><a href="https://alterlk.github.io/deskroute/" class="">Inspect request #489<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/ALTERLK/deskroute/blob/main/reports/continuous.csv" class="">Client event log<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
         <div class="copy">
           <p>During this drill, I sent 12 requests a second to two workers on one GPU. I stopped one of them while requests were arriving. The verifier could retry a read-only request once on the other worker, within the original ten-second deadline.</p>
-          <div class="data" role="region" aria-label="Results" tabindex="0"><table><thead><tr><th scope="col">Request</th><th scope="col">Arrival</th><th scope="col">Retried</th><th scope="col">Client time</th></tr></thead><tbody><tr><th scope="row">#489</th><td>40.753 s</td><td>Yes</td><td>2,267.9 ms</td></tr><tr><th scope="row">#490</th><td>40.832 s</td><td>No</td><td>49.7 ms</td></tr></tbody></table></div>
-          <p class="caption">Arrival times are relative to the start of the drill. The unrounded gap is 78.353 ms.</p>
+          <div class="data" role="region" aria-label="Results" tabindex="0"><table><thead><tr><th scope="col">Request</th><th scope="col">Scheduled</th><th scope="col">Retried</th><th scope="col">Client time</th></tr></thead><tbody><tr><th scope="row">#489</th><td>40.753 s</td><td>Yes</td><td>2,267.9 ms</td></tr><tr><th scope="row">#490</th><td>40.832 s</td><td>No</td><td>49.7 ms</td></tr></tbody></table></div>
+          <p class="caption">The client recorded each start before scheduling the task. The unrounded gap is 78.353 ms.</p>
           <h2>What the percentile left out</h2>
           <p>All 1,449 requests returned a valid score. Three needed a retry. The 95th percentile was about 81 ms and the slowest request took 2.27 seconds. This run tested continuity under a particular load. It tells me little about maximum throughput.</p>
-          <p>A valid score can still produce a wrong route. In a separate routing study, 1,012 additional model calls corrected 19 mistakes and introduced 16. That trade-off is easier to judge with the changed examples in front of you.</p>
+          <p>A valid score can still lead to a wrong route. In a separate test, I kept 1,619 specialist slots and added 1,012 model calls. The new policy swapped 42 requests in and 42 out. Errors fell from 182 to 179.</p>
           <p><a href="https://alterlk.github.io/deskroute/#routing" class="">Review the routing decisions<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></p>
 
         </div>

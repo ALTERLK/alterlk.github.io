@@ -14,7 +14,7 @@
     [label('Turn 10°', '右转 10°'), label('Turn 26.6°', '右转 26.6°')],
     [label('Turn 10°', '右转 10°'), label('Photo taken', '拍下照片')],
     [label('Turn 10°', '右转 10°'), label('Photo from move 2', '第 2 步的照片')],
-    [label('Out of moves', '步数用完'), label('Photo from move 2', '第 2 步的照片')]
+    [label('No shot', '未拍照'), label('Photo from move 2', '第 2 步的照片')]
   ];
   const altA = zh ?
     ['右侧边缘的车。', '车位于右侧。', '车靠近画面中央。', '车在画面中间略偏左。'] :

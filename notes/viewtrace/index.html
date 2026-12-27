@@ -50,7 +50,8 @@
         <div class="copy">
           <h2>Four decisions in AirSimNH</h2>
           <p>In run t066-0, both cameras predicted the same box around a parked car. A turned 10° at a time. B projected the centre of the box through the camera model and turned 26.6° horizontally in one move. It also adjusted its pitch.</p>
-          <p>B pressed the shutter on its second move. By the fourth decision, A had a view that passed the engine’s framing check, but the controller exhausted its budget without taking a shot.</p>
+          <p>B took the photo on move two. After three turns, A still had one chance to shoot. The engine measured a horizontal error of 4.97°. The centre of the predicted box implied a 5.95° correction. The shutter threshold was 5.5°, right between those readings. A stopped without taking the photo.</p>
+          <p><a href="https://github.com/ALTERLK/viewtrace/blob/main/docs/t066-0.md" class="">Recalculate the final turn in Python<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></p>
           <div class="data" role="region" aria-label="Results" tabindex="0"><table><thead><tr><th scope="col">Controller</th><th scope="col">Completed</th><th scope="col">Only this one succeeded</th></tr></thead><tbody><tr><th scope="row">Fixed 10° turns</th><td>204 / 256</td><td>2 pairs</td></tr><tr><th scope="row">Projected turns</th><td>232 / 256</td><td>30 pairs</td></tr></tbody></table></div>
           <h2>A run that went the other way</h2>
           <p>In t083-3 the projected controller received an empty detection on its third decision. The engine still saw a centred car occupying 521 pixels. The next search used up the remaining opportunity. All 256 pairs came from one map, so I would test other scenes before generalising.</p>

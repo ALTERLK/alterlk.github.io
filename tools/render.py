@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROFILE = GITHUB.rstrip('/')
 LANGS = ('en', 'zh')
 FILES = {}
-STAMP = '2026-12-27T13:54:00Z'
+STAMP = '2026-12-27T14:07:48Z'
 
 
 def lang_path(i):
@@ -146,9 +146,9 @@ def camera(i):
             <img id="frame-{tag}" src="/assets/viewtrace/{frame}.jpg" alt="{alt}" width="768" height="448" fetchpriority="high">
             <figcaption><b>{tag}</b><span id="info-{tag}"></span></figcaption>
           </figure>''')
-    a = ('Camera A. It turned 10° at a time. By the time it lined up the car, it had spent all four moves. B turned 26.6° at once and took the shot on move two.',
-         '是 A。它每次只转 10°，等到取景合格，四次机会已经用完。B 一次转了 26.6°，第二步就拍下了照片。')[i]
-    b = ('So where did A’s picture come from? I saved the camera view before every decision, even when the model decided to do nothing.',
+    a = ('Camera A. After three 10° turns, it had one move left. The engine counted the car as centred. A’s controller still wanted to turn. B turned 26.6° to the right and took the photo on move two.',
+         '是 A。它连转三次，每次 10°。最后一步，引擎判定车已居中，控制器却还想再转一次。B 一次向右转了 26.6°，第二步就拍了。')[i]
+    b = ('So how do I have a picture from A? I saved the view before each decision.',
          '那我怎么会有 A 的照片？每次做决定之前，程序都会把相机看到的画面保存下来。')[i]
     return f'''<section class="camera" aria-labelledby="puzzle">
         <div class="strip"><span>ViewTrace <span class="slash">/</span> t066-0</span><span>AirSimNH · UE 4.27</span></div>
@@ -186,6 +186,7 @@ def home(i):
         notes.append(f'''<li><a href="{note_path(n,i)}"><span class="category">{q['name']}</span><span>{q['title'][i]}</span><span aria-hidden="true">→</span></a></li>''')
     others=[]
     for n,name,en,zh,url in OTHER:
+        url = url.format(lang=LANGS[i])
         extra=link(url, ('Report' if n=='rotation-check' else 'Results','交互报告' if n=='rotation-check' else '实验结果')[i],'small-ref',True) if url!=GITHUB+n else ''
         others.append(f'<li><h3>{link(GITHUB+n,name,"",True)}</h3><div>{(en,zh)[i]} {extra}</div></li>')
     body=f'''<div class="intro"><h1>{('Hi, I’m ALTERLK.','你好，我是 ALTERLK。')[i]}</h1><p>{text}</p></div>

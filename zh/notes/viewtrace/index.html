@@ -50,7 +50,8 @@
         <div class="copy">
           <h2>在 AirSimNH 里，每台相机有四次机会</h2>
           <p>在 t066-0 这组记录里，两台相机起初给停在路边的车画出了相同的框。A 每次转 10°。B 用相机模型把预测框中心换算成角度，一次水平转了 26.6°，同时调整了俯仰角。</p>
-          <p>B 在第二步按了快门。到了第四次决定，A 的取景已经能通过引擎检查，但控制器用完了机会，没有提交照片。</p>
+          <p>B 第二步就拍下了照片。A 连转三次，最后一步仍能按快门。引擎测得车在水平方向偏了 4.97°，控制器根据预测框算出来的却是 5.95°。快门阈值是 5.5°，正好落在两个数之间。A 最终没拍。</p>
+          <p><a href="https://github.com/ALTERLK/viewtrace/blob/main/docs/t066-0.md" class="">用 Python 复算最后一次转向判断<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></p>
           <div class="data" role="region" aria-label="结果" tabindex="0"><table><thead><tr><th scope="col">控制方法</th><th scope="col">完成任务</th><th scope="col">仅该方法完成</th></tr></thead><tbody><tr><th scope="row">固定转 10°</th><td>204 / 256</td><td>2 组</td></tr><tr><th scope="row">按预测位置转向</th><td>232 / 256</td><td>30 组</td></tr></tbody></table></div>
           <h2>也有固定转角赢的时候</h2>
           <p>在 t083-3 的第三步，按预测位置转向的那台相机没检测到目标。引擎里，车仍在画面中央，占了 521 个像素。再转一次找车，就来不及了。256 组测试都来自同一张地图，换个场景还得重测。</p>

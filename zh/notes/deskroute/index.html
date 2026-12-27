@@ -45,15 +45,15 @@
       <article class="note">
         <p class="crumb"><a href="/zh/#notes" class="">← 开发笔记</a> <span>/</span> DeskRoute</p>
         <h1>请求 #489 为什么等了 2.27 秒</h1>
-        <p class="lead">两次请求只隔了 78 毫秒。后一条已经完成，前一条还在等重试。</p>
+        <p class="lead">我前后发出两条请求，相隔 78 毫秒。#489 重试了一次，用了 2.27 秒。#490 一次就成功，只用了 50 毫秒。</p>
         <div class="refs"><a href="https://alterlk.github.io/deskroute/" class="">打开请求 #489<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/ALTERLK/deskroute/blob/main/reports/continuous.csv" class="">客户端逐条记录<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
         <div class="copy">
           <p>这次演练里，我在一张 GPU 上开了两个推理副本，每秒送进 12 个请求，中途停掉其中一个。只读校验请求可以转到另一个副本重试一次，仍受原来 10 秒的截止时间限制。</p>
-          <div class="data" role="region" aria-label="结果" tabindex="0"><table><thead><tr><th scope="col">请求</th><th scope="col">到达时间</th><th scope="col">重试</th><th scope="col">客户端耗时</th></tr></thead><tbody><tr><th scope="row">#489</th><td>40.753 秒</td><td>是</td><td>2,267.9 毫秒</td></tr><tr><th scope="row">#490</th><td>40.832 秒</td><td>否</td><td>49.7 毫秒</td></tr></tbody></table></div>
-          <p class="caption">到达时间从演练开始算起。两条请求相隔 78.353 毫秒。</p>
+          <div class="data" role="region" aria-label="结果" tabindex="0"><table><thead><tr><th scope="col">请求</th><th scope="col">发起时间</th><th scope="col">重试</th><th scope="col">客户端耗时</th></tr></thead><tbody><tr><th scope="row">#489</th><td>40.753 秒</td><td>是</td><td>2,267.9 毫秒</td></tr><tr><th scope="row">#490</th><td>40.832 秒</td><td>否</td><td>49.7 毫秒</td></tr></tbody></table></div>
+          <p class="caption">发起时间由客户端在调度前记录，从演练开始算起。两条记录相差 78.353 毫秒。</p>
           <h2>看延迟分位数时容易漏掉什么</h2>
           <p>1,449 个请求最后都拿到了有效分数，其中三个经过重试。p95 约为 81 毫秒，最慢的请求却等了 2.27 秒。这个结果能说明给定负载下的连续性，推不出服务的吞吐上限。</p>
-          <p>拿到分数也可能分错队列。另一项独立的路由实验里，多调用模型 1,012 次，纠正了 19 个错误，也引入了 16 个新错误。把改判的例子逐条摊开看，才好判断这笔开销值不值。</p>
+          <p>拿到分数也可能分错队列。在另一项实验里，我把转交专员的名额固定在 1,619 个。多调用模型 1,012 次后，入选名单里换了 42 条请求，误转从 182 条降到 179 条。</p>
           <p><a href="https://alterlk.github.io/deskroute/#routing" class="">查看路由实验<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></p>
 
         </div>
