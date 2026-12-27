@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>What /undo actually restored · Keelson · ALTERLK</title>
+  <meta name="description" content="A Windows coding agent. I gave it a folder without a Git repository and asked it to make three changes using only PowerShell.">
+  <link rel="canonical" href="https://alterlk.github.io/notes/keelson/">
+  <link rel="alternate" hreflang="en" href="https://alterlk.github.io/notes/keelson/">
+  <link rel="alternate" hreflang="zh-CN" href="https://alterlk.github.io/zh/notes/keelson/">
+  <link rel="alternate" hreflang="x-default" href="https://alterlk.github.io/notes/keelson/">
+  <link rel="alternate" type="application/atom+xml" title="ALTERLK" href="/feed.xml">
+  <link rel="icon" type="image/png" href="/assets/camera.png">
+  <link rel="preload" href="/assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <meta property="og:site_name" content="ALTERLK">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What /undo actually restored · Keelson · ALTERLK">
+  <meta property="og:url" content="https://alterlk.github.io/notes/keelson/">
+  <meta property="og:description" content="A Windows coding agent. I gave it a folder without a Git repository and asked it to make three changes using only PowerShell.">
+  <meta property="og:image" content="https://alterlk.github.io/assets/cards/keelson-en.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="What /undo actually restored · Keelson · ALTERLK">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://alterlk.github.io/notes/keelson/","name":"What /undo actually restored · Keelson · ALTERLK","description":"A Windows coding agent. I gave it a folder without a Git repository and asked it to make three changes using only PowerShell.","inLanguage":"en","image":"https://alterlk.github.io/assets/cards/keelson-en.png","headline":"What /undo actually restored","author":{"@type":"Person","name":"ALTERLK","url":"https://alterlk.github.io/","sameAs":["https://github.com/ALTERLK"]},"datePublished":"2026-12-27","about":{"@type":"SoftwareSourceCode","name":"Keelson","codeRepository":"https://github.com/ALTERLK/keelson"}}</script>
+
+</head>
+<body>
+  <div class="sheet">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <a class="brand" href="/"><img src="/assets/camera.png" width="40" height="40" alt="">ALTERLK</a>
+      <nav aria-label="Main">
+        <a href="/#projects" class="">Projects</a>
+        <a href="/#notes" class="">Notes</a>
+        <a href="https://github.com/ALTERLK" class="github">GitHub<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+        <a class="language" href="/zh/notes/keelson/" lang="zh" hreflang="zh">中文</a>
+      </nav>
+    </header>
+    <main id="main">
+      <article class="note">
+        <p class="crumb"><a href="/#notes" class="">← Notes</a> <span>/</span> Keelson</p>
+        <h1>What /undo actually restored</h1>
+        <p class="lead">Halfway through a coding session, the agent tried to inspect its own diff. Git had nothing to show. The folder had never been a repository.</p>
+        <div class="refs"><a href="https://alterlk.github.io/keelson/?lang=en&amp;trace=04-undo-shell#/console" class="">Replay the edit<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/ALTERLK/keelson/blob/main/demo/traces/04-undo-shell.jsonl" class="">Original event log<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+        <div class="copy">
+          <p>I wanted to find out what would happen if the agent bypassed the editor. I asked it to count the lines in stats.py, write the result to a report, make a backup and append one comment to the original. It did all of that in one PowerShell call.</p>
+          <div class="data" role="region" aria-label="Results" tabindex="0"><table><thead><tr><th scope="col">File</th><th scope="col">PowerShell</th><th scope="col">After /undo</th></tr></thead><tbody><tr><th scope="row">build/report.txt</th><td>Created</td><td>Removed</td></tr><tr><th scope="row">stats_backup.py</th><td>Created</td><td>Removed</td></tr><tr><th scope="row">stats.py</th><td>Comment added</td><td>Original restored</td></tr></tbody></table></div>
+          <h2>The snapshot was somewhere else</h2>
+          <p>Keelson keeps its own Git repository for checkpoints. It took a snapshot before the turn started. That gave it a way to compare the files on disk even though git diff failed in the working folder.</p>
+          <p>At 21.19 seconds the two tests had passed. At 23.85 seconds, /undo restored the script and removed both new files. A database write or a request sent to a server would still have happened. That distinction matters when deciding which commands to approve.</p>
+          <details class="film">
+          <summary><i aria-hidden="true"></i>Watch the 32-second replay</summary>
+          <video aria-label="The 23.85-second trace, annotated in 32 seconds. Silent." preload="none" playsinline controls src="/assets/replays/keelson-en.mp4"></video>
+          <p class="caption">The 23.85-second trace, annotated in 32 seconds. Silent.</p>
+        </details>
+        </div>
+        <p class="source"><a href="https://github.com/ALTERLK/keelson" class="">Source on GitHub<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></p>
+        <div class="next"><span>Next</span><a href="/notes/cortex/" class="">When a rewrite loses the right page →</a></div>
+      </article>
+    </main>
+    <footer>
+      <span><a href="https://github.com/ALTERLK" class="user">ALTERLK</a><span class="sep">/</span><a href="/feed.xml" class="">Atom feed</a></span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </div>
+</body>
+</html>

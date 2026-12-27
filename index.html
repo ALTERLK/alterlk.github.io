@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>ALTERLK · Projects and notes</title>
+  <meta name="description" content="I’m a student at NUS. Explore eleven projects, replay a coding session and compare two cameras in Unreal Engine.">
+  <link rel="canonical" href="https://alterlk.github.io/">
+  <link rel="alternate" hreflang="en" href="https://alterlk.github.io/">
+  <link rel="alternate" hreflang="zh-CN" href="https://alterlk.github.io/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://alterlk.github.io/">
+  <link rel="alternate" type="application/atom+xml" title="ALTERLK" href="/feed.xml">
+  <link rel="icon" type="image/png" href="/assets/camera.png">
+  <link rel="preload" href="/assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <meta property="og:site_name" content="ALTERLK">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ALTERLK · Projects and notes">
+  <meta property="og:url" content="https://alterlk.github.io/">
+  <meta property="og:description" content="I’m a student at NUS. Explore eleven projects, replay a coding session and compare two cameras in Unreal Engine.">
+  <meta property="og:image" content="https://alterlk.github.io/assets/cards/home-en.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="ALTERLK · Projects and notes">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://alterlk.github.io/","name":"ALTERLK · Projects and notes","description":"I’m a student at NUS. Explore eleven projects, replay a coding session and compare two cameras in Unreal Engine.","inLanguage":"en","image":"https://alterlk.github.io/assets/cards/home-en.png","mainEntity":{"@type":"Person","name":"ALTERLK","url":"https://alterlk.github.io/","sameAs":["https://github.com/ALTERLK"]}}</script>
+  <script src="/assets/replay.js" defer></script>
+</head>
+<body>
+  <div class="sheet">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <a class="brand" href="/"><img src="/assets/camera.png" width="40" height="40" alt="">ALTERLK</a>
+      <nav aria-label="Main">
+        <a href="/#projects" class="">Projects</a>
+        <a href="/#notes" class="">Notes</a>
+        <a href="https://github.com/ALTERLK" class="github">GitHub<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+        <a class="language" href="/zh/" lang="zh" hreflang="zh">中文</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="intro"><h1>Hi, I’m ALTERLK.</h1><p>I’m a student at NUS. I build <a href="#keelson">coding tools</a> and <a href="#cortex">search systems</a>. Most of my projects end up with a replay button.</p></div>
+      <section class="camera" aria-labelledby="puzzle">
+        <div class="strip"><span>ViewTrace <span class="slash">/</span> t066-0</span><span>AirSimNH · UE 4.27</span></div>
+        <h2 id="puzzle">Which camera never pressed the shutter?</h2>
+        <p class="instruction">I gave each camera four moves to photograph a parked car. Turning costs a move. So does pressing the shutter. These are their last views.</p>
+        <div class="pair"><figure>
+            <img id="frame-A" src="/assets/viewtrace/a4.jpg" alt="A grey car slightly left of centre." width="768" height="448" fetchpriority="high">
+            <figcaption><b>A</b><span id="info-A"></span></figcaption>
+          </figure><figure>
+            <img id="frame-B" src="/assets/viewtrace/b2.jpg" alt="The same car close to the centre of the shot." width="768" height="448" fetchpriority="high">
+            <figcaption><b>B</b><span id="info-B"></span></figcaption>
+          </figure></div>
+        <div class="transport" hidden>
+          <button type="button" id="play" aria-controls="status frame-A frame-B">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 16 10 5 17Z"/></svg>
+            <span>Replay</span>
+          </button>
+          <div class="scrub" role="group" aria-label="Choose a move">
+            <button type="button" data-frame="1" aria-label="Move 1" aria-pressed="false">1</button><button type="button" data-frame="2" aria-label="Move 2" aria-pressed="false">2</button><button type="button" data-frame="3" aria-label="Move 3" aria-pressed="false">3</button><button type="button" data-frame="4" aria-label="Move 4" aria-pressed="false">4</button>
+          </div>
+          <span id="status" role="status">Final views</span>
+        </div>
+        <details class="solution" id="answer">
+          <summary><i aria-hidden="true"></i>Show the answer</summary>
+          <div><p>Camera A. It turned 10° at a time. By the time it lined up the car, it had spent all four moves. B turned 26.6° at once and took the shot on move two.</p><p>So where did A’s picture come from? I saved the camera view before every decision, even when the model decided to do nothing.</p>
+          <p><a href="https://alterlk.github.io/viewtrace/#case=t066-0&amp;decision=1" class="">Inspect the camera logs<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></p></div>
+        </details>
+      </section>
+      <section class="index" id="projects">
+        <h2>Selected projects</h2>
+        <ol class="projects"><li id="keelson">
+          <div><h3><a href="https://github.com/ALTERLK/keelson" class="">Keelson<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></h3><small>Python · PowerShell</small></div>
+          <div class="synopsis"><p>A Windows coding agent. I gave it a folder without a Git repository and asked it to make three changes using only PowerShell.</p>
+          <a href="https://alterlk.github.io/keelson/?lang=en&amp;trace=04-undo-shell#/console" class="action">Replay the edit<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+        </li><li id="cortex">
+          <div><h3><a href="https://github.com/ALTERLK/cortex" class="">Cortex<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></h3><small>Python · Qdrant · TypeScript</small></div>
+          <div class="synopsis"><p>A retrieval debugger for document search. I can follow a source through four ranking stages and see exactly where it disappeared.</p>
+          <a href="https://alterlk.github.io/cortex/#q=u044&amp;stage=1" class="action">Compare the passages<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+        </li><li id="viewtrace">
+          <div><h3><a href="https://github.com/ALTERLK/viewtrace" class="">ViewTrace<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></h3><small>Python · C++ · Unreal Engine</small></div>
+          <div class="synopsis"><p>Two cameras use the same vision model. Each gets four moves. The engine checks each submitted photo against the scene.</p>
+          <a href="https://alterlk.github.io/viewtrace/#case=t066-0&amp;decision=1" class="action">Step through the run<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+        </li><li id="deskroute">
+          <div><h3><a href="https://github.com/ALTERLK/deskroute" class="">DeskRoute<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></h3><small>Python · vLLM · Ray</small></div>
+          <div class="synopsis"><p>A router for 50 support queues. I stopped one of two inference workers on a single GPU and followed the requests that had to retry.</p>
+          <a href="https://alterlk.github.io/deskroute/" class="action">Inspect request #489<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+        </li><li id="case-link">
+          <div><h3><a href="https://github.com/ALTERLK/case-link" class="">Case Link<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></h3><small>Python · FastAPI · SQLite</small></div>
+          <div class="synopsis"><p>A queue for reviewing possible duplicates. Maintainers can compare two reports before deciding whether to link them.</p>
+          <a href="https://alterlk.github.io/case-link/" class="action">Review a pair<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+        </li></ol>
+        <details id="archive">
+          <summary><i aria-hidden="true"></i>Six more projects</summary>
+          <ul class="others"><li><h3><a href="https://github.com/ALTERLK/rotation-check" class="">Rotation Check<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></h3><div>Frame-by-frame regression tests across five gcsim releases. <a href="https://alterlk.github.io/rotation-check/?case=Y1" class="small-ref">Report<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></li><li><h3><a href="https://github.com/ALTERLK/market-data-replay" class="">Market Data Replay<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></h3><div>On this benchmark, building a Parquet cache paid off on the second replay of 48.9 million trades. <a href="https://github.com/ALTERLK/market-data-replay/blob/main/docs/benchmark.md#when-is-a-cache-worth-building" class="small-ref">Results<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></li><li><h3><a href="https://github.com/ALTERLK/account-review-queue" class="">Account Review Queue<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></h3><div>Two rankings compete for the same 4,099 review slots on synthetic application data. <a href="https://github.com/ALTERLK/account-review-queue/blob/main/artifacts/holdout.csv" class="small-ref">Results<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></li><li><h3><a href="https://github.com/ALTERLK/maker-markout" class="">Maker Markout<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></h3><div>A hedge simulation where seven fewer switches mattered more than the forecast. <a href="https://github.com/ALTERLK/maker-markout/blob/main/docs/positioning.md#what-paid-for-the-small-lead" class="small-ref">Results<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></li><li><h3><a href="https://github.com/ALTERLK/aftermess" class="">Aftermess<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></h3><div>A Python patch checker that missed all four verified defects in its last holdout. The failure analysis is public. </div></li><li><h3><a href="https://github.com/ALTERLK/cc-free" class="">cc-free<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></h3><div>A separate desktop interface for Claude Code on Windows and macOS. Bring your own engine and model provider. </div></li></ul>
+        </details>
+      </section>
+      <section class="index" id="notes">
+        <h2>Project notes</h2>
+        <ul class="notes"><li><a href="/notes/keelson/"><span class="category">Keelson</span><span>What /undo actually restored</span><span aria-hidden="true">→</span></a></li><li><a href="/notes/cortex/"><span class="category">Cortex</span><span>When a rewrite loses the right page</span><span aria-hidden="true">→</span></a></li><li><a href="/notes/viewtrace/"><span class="category">ViewTrace</span><span>The camera that never took a photo</span><span aria-hidden="true">→</span></a></li><li><a href="/notes/deskroute/"><span class="category">DeskRoute</span><span>The 2.27 seconds behind request #489</span><span aria-hidden="true">→</span></a></li><li><a href="/notes/case-link/"><span class="category">Case Link</span><span>Which ticket gets a second look?</span><span aria-hidden="true">→</span></a></li></ul>
+      </section>
+    </main>
+    <footer>
+      <span><a href="https://github.com/ALTERLK" class="user">ALTERLK</a><span class="sep">/</span><a href="/feed.xml" class="">Atom feed</a></span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </div>
+</body>
+</html>

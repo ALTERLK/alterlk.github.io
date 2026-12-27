@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>Which ticket gets a second look? · Case Link · ALTERLK</title>
+  <meta name="description" content="A queue for reviewing possible duplicates. Maintainers can compare two reports before deciding whether to link them.">
+  <link rel="canonical" href="https://alterlk.github.io/notes/case-link/">
+  <link rel="alternate" hreflang="en" href="https://alterlk.github.io/notes/case-link/">
+  <link rel="alternate" hreflang="zh-CN" href="https://alterlk.github.io/zh/notes/case-link/">
+  <link rel="alternate" hreflang="x-default" href="https://alterlk.github.io/notes/case-link/">
+  <link rel="alternate" type="application/atom+xml" title="ALTERLK" href="/feed.xml">
+  <link rel="icon" type="image/png" href="/assets/camera.png">
+  <link rel="preload" href="/assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <meta property="og:site_name" content="ALTERLK">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Which ticket gets a second look? · Case Link · ALTERLK">
+  <meta property="og:url" content="https://alterlk.github.io/notes/case-link/">
+  <meta property="og:description" content="A queue for reviewing possible duplicates. Maintainers can compare two reports before deciding whether to link them.">
+  <meta property="og:image" content="https://alterlk.github.io/assets/cards/case-link-en.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="Which ticket gets a second look? · Case Link · ALTERLK">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://alterlk.github.io/notes/case-link/","name":"Which ticket gets a second look? · Case Link · ALTERLK","description":"A queue for reviewing possible duplicates. Maintainers can compare two reports before deciding whether to link them.","inLanguage":"en","image":"https://alterlk.github.io/assets/cards/case-link-en.png","headline":"Which ticket gets a second look?","author":{"@type":"Person","name":"ALTERLK","url":"https://alterlk.github.io/","sameAs":["https://github.com/ALTERLK"]},"datePublished":"2026-12-27","about":{"@type":"SoftwareSourceCode","name":"Case Link","codeRepository":"https://github.com/ALTERLK/case-link"}}</script>
+
+</head>
+<body>
+  <div class="sheet">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <a class="brand" href="/"><img src="/assets/camera.png" width="40" height="40" alt="">ALTERLK</a>
+      <nav aria-label="Main">
+        <a href="/#projects" class="">Projects</a>
+        <a href="/#notes" class="">Notes</a>
+        <a href="https://github.com/ALTERLK" class="github">GitHub<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+        <a class="language" href="/zh/notes/case-link/" lang="zh" hreflang="zh">中文</a>
+      </nav>
+    </header>
+    <main id="main">
+      <article class="note">
+        <p class="crumb"><a href="/#notes" class="">← Notes</a> <span>/</span> Case Link</p>
+        <h1>Which ticket gets a second look?</h1>
+        <p class="lead">A CSV export for April stops on the 29th. An older issue says the export worker treated the end date as midnight. I’d want to know whether both reports use the same export path before linking them.</p>
+        <div class="refs"><a href="https://alterlk.github.io/case-link/" class="">Review a pair<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/ALTERLK/case-link/blob/main/docs/results.md" class="">Decision and results<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+        <div class="copy">
+          <p>That pair is one of three fictional examples in Case Link. You can try them without posting a comment or changing an issue. I wanted to see how much a reviewer could tell from the symptoms alone.</p>
+          <h2>Spend the same 360 reviews</h2>
+          <p>In a separate ranking experiment, the queue had room for 360 reviews across 7,247 questions. Picture one shortlist with scores of 0.94 and 0.93 and another with 0.88 and 0.73. A rule that looks at the gap picks the second pair first, even though its top score is lower.</p>
+          <div class="data" role="region" aria-label="Results" tabindex="0"><table><thead><tr><th scope="col">Ranking rule</th><th scope="col">Labelled matches in 360 reviews</th></tr></thead><tbody><tr><th scope="row">Best minus second</th><td>239</td></tr><tr><th scope="row">Best minus mean of next seven</th><td>246</td></tr><tr><th scope="row">Learned score with cross-encoder</th><td>220</td></tr></tbody></table></div>
+          <p>These labels tell me how many known links the queue surfaced. They can’t say whether a suggestion saves a maintainer time or sends them towards the wrong fix. I’d keep ordinary triage in place while two reviewers judge the same suggestions without seeing the model scores.</p>
+
+        </div>
+        <p class="source"><a href="https://github.com/ALTERLK/case-link" class="">Source on GitHub<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></p>
+        <div class="next"><span>Next</span><a href="/notes/keelson/" class="">What /undo actually restored →</a></div>
+      </article>
+    </main>
+    <footer>
+      <span><a href="https://github.com/ALTERLK" class="user">ALTERLK</a><span class="sep">/</span><a href="/feed.xml" class="">Atom feed</a></span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </div>
+</body>
+</html>

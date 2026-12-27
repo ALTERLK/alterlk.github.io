@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>那台没拍下照片的相机 · ViewTrace · ALTERLK</title>
+  <meta name="description" content="让同一个视觉模型控制两台相机，各有四步机会。提交的照片交给引擎，按场景中实际可见的目标判分。">
+  <link rel="canonical" href="https://alterlk.github.io/zh/notes/viewtrace/">
+  <link rel="alternate" hreflang="en" href="https://alterlk.github.io/notes/viewtrace/">
+  <link rel="alternate" hreflang="zh-CN" href="https://alterlk.github.io/zh/notes/viewtrace/">
+  <link rel="alternate" hreflang="x-default" href="https://alterlk.github.io/notes/viewtrace/">
+  <link rel="alternate" type="application/atom+xml" title="ALTERLK" href="/zh/feed.xml">
+  <link rel="icon" type="image/png" href="/assets/camera.png">
+  <link rel="preload" href="/assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <meta property="og:site_name" content="ALTERLK">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="那台没拍下照片的相机 · ViewTrace · ALTERLK">
+  <meta property="og:url" content="https://alterlk.github.io/zh/notes/viewtrace/">
+  <meta property="og:description" content="让同一个视觉模型控制两台相机，各有四步机会。提交的照片交给引擎，按场景中实际可见的目标判分。">
+  <meta property="og:image" content="https://alterlk.github.io/assets/cards/viewtrace.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="那台没拍下照片的相机 · ViewTrace · ALTERLK">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://alterlk.github.io/zh/notes/viewtrace/","name":"那台没拍下照片的相机 · ViewTrace · ALTERLK","description":"让同一个视觉模型控制两台相机，各有四步机会。提交的照片交给引擎，按场景中实际可见的目标判分。","inLanguage":"zh-CN","image":"https://alterlk.github.io/assets/cards/viewtrace.jpg","headline":"那台没拍下照片的相机","author":{"@type":"Person","name":"ALTERLK","url":"https://alterlk.github.io/","sameAs":["https://github.com/ALTERLK"]},"datePublished":"2026-12-27","about":{"@type":"SoftwareSourceCode","name":"ViewTrace","codeRepository":"https://github.com/ALTERLK/viewtrace"}}</script>
+
+</head>
+<body>
+  <div class="sheet">
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="mast">
+      <a class="brand" href="/zh/"><img src="/assets/camera.png" width="40" height="40" alt="">ALTERLK</a>
+      <nav aria-label="主导航">
+        <a href="/zh/#projects" class="">项目</a>
+        <a href="/zh/#notes" class="">笔记</a>
+        <a href="https://github.com/ALTERLK" class="github">GitHub<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+        <a class="language" href="/notes/viewtrace/" lang="en" hreflang="en">EN</a>
+      </nav>
+    </header>
+    <main id="main">
+      <article class="note">
+        <p class="crumb"><a href="/zh/#notes" class="">← 开发笔记</a> <span>/</span> ViewTrace</p>
+        <h1>那台没拍下照片的相机</h1>
+        <p class="lead">我手上有一张没按快门的相机留下的画面。原因很简单。程序会在每次做决定之前，把模型看到的画面存下来。交照片是另外一个动作。</p>
+        <div class="refs"><a href="https://alterlk.github.io/viewtrace/#case=t066-0&amp;decision=1" class="">逐步查看镜头<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/ALTERLK/viewtrace/blob/main/results/test/paired.csv" class="">全部 256 组对照<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+        <div class="copy">
+          <h2>在 AirSimNH 里，每台相机有四次机会</h2>
+          <p>在 t066-0 这组记录里，两台相机起初给停在路边的车画出了相同的框。A 每次转 10°。B 用相机模型把预测框中心换算成角度，一次水平转了 26.6°，同时调整了俯仰角。</p>
+          <p>B 在第二步按了快门。到了第四次决定，A 的取景已经能通过引擎检查，但控制器用完了机会，没有提交照片。</p>
+          <div class="data" role="region" aria-label="结果" tabindex="0"><table><thead><tr><th scope="col">控制方法</th><th scope="col">完成任务</th><th scope="col">仅该方法完成</th></tr></thead><tbody><tr><th scope="row">固定转 10°</th><td>204 / 256</td><td>2 组</td></tr><tr><th scope="row">按预测位置转向</th><td>232 / 256</td><td>30 组</td></tr></tbody></table></div>
+          <h2>也有固定转角赢的时候</h2>
+          <p>在 t083-3 的第三步，按预测位置转向的那台相机没检测到目标。引擎里，车仍在画面中央，占了 521 个像素。再转一次找车，就来不及了。256 组测试都来自同一张地图，换个场景还得重测。</p>
+          <p><a href="https://alterlk.github.io/viewtrace/#case=t083-3&amp;decision=3" class="">看第三步的漏检<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></p>
+          <details class="film">
+          <summary><i aria-hidden="true"></i>看 32 秒回放</summary>
+          <video aria-label="按决策顺序展示引擎原始画面。32 秒，带字幕，无声。" preload="none" playsinline controls src="/assets/replays/viewtrace-zh.mp4"></video>
+          <p class="caption">按决策顺序展示引擎原始画面。32 秒，带字幕，无声。</p>
+        </details>
+        </div>
+        <p class="source"><a href="https://github.com/ALTERLK/viewtrace" class="">GitHub 源码<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></p>
+        <div class="next"><span>下一篇</span><a href="/zh/notes/deskroute/" class="">请求 #489 为什么等了 2.27 秒 →</a></div>
+      </article>
+    </main>
+    <footer>
+      <span><a href="https://github.com/ALTERLK" class="user">ALTERLK</a><span class="sep">/</span><a href="/zh/feed.xml" class="">订阅笔记</a></span>
+      <a href="#top">回到顶部 ↑</a>
+    </footer>
+  </div>
+</body>
+</html>

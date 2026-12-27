@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="zh">
+  <id>https://alterlk.github.io/zh/feed.xml</id><title>ALTERLK · 开发笔记</title>
+  <updated>2026-12-27T13:54:00Z</updated><author><name>ALTERLK</name></author>
+  <link href="https://alterlk.github.io/zh/feed.xml" rel="self"/><link href="https://alterlk.github.io/zh/"/>
+  <entry>
+    <id>https://alterlk.github.io/zh/notes/keelson/</id><title>一次 /undo 撤销了什么</title>
+    <updated>2026-12-27T13:54:00Z</updated><link href="https://alterlk.github.io/zh/notes/keelson/"/>
+    <summary>改完文件，Agent 想用 git diff 看看自己做了什么。命令报错了。这个目录从来没建过 Git 仓库。</summary>
+  </entry>
+  <entry>
+    <id>https://alterlk.github.io/zh/notes/cortex/</id><title>改写之后，下一道题的来源丢了</title>
+    <updated>2026-12-27T13:54:00Z</updated><link href="https://alterlk.github.io/zh/notes/cortex/"/>
+    <summary>“这是 OpenAPI 的版本号吗？”上一句说的是 FastAPI 中的 version=&quot;2.5.0&quot;。如果只看这句追问，很难知道“这”指什么。</summary>
+  </entry>
+  <entry>
+    <id>https://alterlk.github.io/zh/notes/viewtrace/</id><title>那台没拍下照片的相机</title>
+    <updated>2026-12-27T13:54:00Z</updated><link href="https://alterlk.github.io/zh/notes/viewtrace/"/>
+    <summary>我手上有一张没按快门的相机留下的画面。原因很简单。程序会在每次做决定之前，把模型看到的画面存下来。交照片是另外一个动作。</summary>
+  </entry>
+  <entry>
+    <id>https://alterlk.github.io/zh/notes/deskroute/</id><title>请求 #489 为什么等了 2.27 秒</title>
+    <updated>2026-12-27T13:54:00Z</updated><link href="https://alterlk.github.io/zh/notes/deskroute/"/>
+    <summary>两次请求只隔了 78 毫秒。后一条已经完成，前一条还在等重试。</summary>
+  </entry>
+  <entry>
+    <id>https://alterlk.github.io/zh/notes/case-link/</id><title>只够复核一对工单，选哪对？</title>
+    <updated>2026-12-27T13:54:00Z</updated><link href="https://alterlk.github.io/zh/notes/case-link/"/>
+    <summary>一张工单说四月的 CSV 只导出到 29 日。另一张说导出任务把截止时间当成了当天零点。关联之前，我还想知道这两个报表是不是走同一条导出路径。</summary>
+  </entry>
+</feed>

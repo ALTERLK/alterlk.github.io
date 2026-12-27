@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>ALTERLK · 个人项目与开发笔记</title>
+  <meta name="description" content="我在 NUS 读书。这里有十一个个人项目，可以回放一次代码修改，也可以看两台相机在同一个场景里做不同的决定。">
+  <link rel="canonical" href="https://alterlk.github.io/zh/">
+  <link rel="alternate" hreflang="en" href="https://alterlk.github.io/">
+  <link rel="alternate" hreflang="zh-CN" href="https://alterlk.github.io/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://alterlk.github.io/">
+  <link rel="alternate" type="application/atom+xml" title="ALTERLK" href="/zh/feed.xml">
+  <link rel="icon" type="image/png" href="/assets/camera.png">
+  <link rel="preload" href="/assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <meta property="og:site_name" content="ALTERLK">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ALTERLK · 个人项目与开发笔记">
+  <meta property="og:url" content="https://alterlk.github.io/zh/">
+  <meta property="og:description" content="我在 NUS 读书。这里有十一个个人项目，可以回放一次代码修改，也可以看两台相机在同一个场景里做不同的决定。">
+  <meta property="og:image" content="https://alterlk.github.io/assets/cards/home-zh.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="ALTERLK · 个人项目与开发笔记">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://alterlk.github.io/zh/","name":"ALTERLK · 个人项目与开发笔记","description":"我在 NUS 读书。这里有十一个个人项目，可以回放一次代码修改，也可以看两台相机在同一个场景里做不同的决定。","inLanguage":"zh-CN","image":"https://alterlk.github.io/assets/cards/home-zh.png","mainEntity":{"@type":"Person","name":"ALTERLK","url":"https://alterlk.github.io/","sameAs":["https://github.com/ALTERLK"]}}</script>
+  <script src="/assets/replay.js" defer></script>
+</head>
+<body>
+  <div class="sheet">
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="mast">
+      <a class="brand" href="/zh/"><img src="/assets/camera.png" width="40" height="40" alt="">ALTERLK</a>
+      <nav aria-label="主导航">
+        <a href="/zh/#projects" class="">项目</a>
+        <a href="/zh/#notes" class="">笔记</a>
+        <a href="https://github.com/ALTERLK" class="github">GitHub<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+        <a class="language" href="/" lang="en" hreflang="en">EN</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="intro"><h1>你好，我是 ALTERLK。</h1><p>我在 NUS 读书，平时做<a href="#keelson">编程工具</a>和<a href="#cortex">检索系统</a>。写着写着，我总会给它们加一个回放按钮。</p></div>
+      <section class="camera" aria-labelledby="puzzle">
+        <div class="strip"><span>ViewTrace <span class="slash">/</span> t066-0</span><span>AirSimNH · UE 4.27</span></div>
+        <h2 id="puzzle">哪台相机没按下快门？</h2>
+        <p class="instruction">我给两台相机各四次机会，拍一辆停在路边的车。转向算一次，按快门也算一次。下面是各自最后看到的画面。</p>
+        <div class="pair"><figure>
+            <img id="frame-A" src="/assets/viewtrace/a4.jpg" alt="灰色轿车在画面中央稍偏左。" width="768" height="448" fetchpriority="high">
+            <figcaption><b>A</b><span id="info-A"></span></figcaption>
+          </figure><figure>
+            <img id="frame-B" src="/assets/viewtrace/b2.jpg" alt="同一辆车位于画面中间。" width="768" height="448" fetchpriority="high">
+            <figcaption><b>B</b><span id="info-B"></span></figcaption>
+          </figure></div>
+        <div class="transport" hidden>
+          <button type="button" id="play" aria-controls="status frame-A frame-B">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3 16 10 5 17Z"/></svg>
+            <span>回放</span>
+          </button>
+          <div class="scrub" role="group" aria-label="选择步数">
+            <button type="button" data-frame="1" aria-label="第 1 步" aria-pressed="false">1</button><button type="button" data-frame="2" aria-label="第 2 步" aria-pressed="false">2</button><button type="button" data-frame="3" aria-label="第 3 步" aria-pressed="false">3</button><button type="button" data-frame="4" aria-label="第 4 步" aria-pressed="false">4</button>
+          </div>
+          <span id="status" role="status">最终画面</span>
+        </div>
+        <details class="solution" id="answer">
+          <summary><i aria-hidden="true"></i>查看答案</summary>
+          <div><p>是 A。它每次只转 10°，等到取景合格，四次机会已经用完。B 一次转了 26.6°，第二步就拍下了照片。</p><p>那我怎么会有 A 的照片？每次做决定之前，程序都会把相机看到的画面保存下来。</p>
+          <p><a href="https://alterlk.github.io/viewtrace/#case=t066-0&amp;decision=1" class="">查看两台相机的记录<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></p></div>
+        </details>
+      </section>
+      <section class="index" id="projects">
+        <h2>主要项目</h2>
+        <ol class="projects"><li id="keelson">
+          <div><h3><a href="https://github.com/ALTERLK/keelson" class="">Keelson<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></h3><small>Python · PowerShell</small></div>
+          <div class="synopsis"><p>给 Windows 做的编码助手。我找了个没初始化 Git 的目录，让它只用 PowerShell 改三个文件。</p>
+          <a href="https://alterlk.github.io/keelson/?lang=zh&amp;trace=04-undo-shell#/console" class="action">回放文件改动<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+        </li><li id="cortex">
+          <div><h3><a href="https://github.com/ALTERLK/cortex" class="">Cortex<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></h3><small>Python · Qdrant · TypeScript</small></div>
+          <div class="synopsis"><p>用来排查文档检索问题。我可以沿着四个阶段追踪一篇指南，看到它从哪一步开始掉出前五。</p>
+          <a href="https://alterlk.github.io/cortex/#q=u044&amp;stage=1" class="action">对照检索片段<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+        </li><li id="viewtrace">
+          <div><h3><a href="https://github.com/ALTERLK/viewtrace" class="">ViewTrace<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></h3><small>Python · C++ · Unreal Engine</small></div>
+          <div class="synopsis"><p>让同一个视觉模型控制两台相机，各有四步机会。提交的照片交给引擎，按场景中实际可见的目标判分。</p>
+          <a href="https://alterlk.github.io/viewtrace/#case=t066-0&amp;decision=1" class="action">逐步查看镜头<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+        </li><li id="deskroute">
+          <div><h3><a href="https://github.com/ALTERLK/deskroute" class="">DeskRoute<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></h3><small>Python · vLLM · Ray</small></div>
+          <div class="synopsis"><p>给 50 个客服队列做分流。在一张 GPU 上运行两个推理副本，停掉其中一个，追踪需要重试的请求。</p>
+          <a href="https://alterlk.github.io/deskroute/" class="action">打开请求 #489<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+        </li><li id="case-link">
+          <div><h3><a href="https://github.com/ALTERLK/case-link" class="">Case Link<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></h3><small>Python · FastAPI · SQLite</small></div>
+          <div class="synopsis"><p>给维护者排出一队可能重复的工单。先看两边的现象，再决定要不要关联。</p>
+          <a href="https://alterlk.github.io/case-link/" class="action">试着判断一对工单<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+        </li></ol>
+        <details id="archive">
+          <summary><i aria-hidden="true"></i>另外六个项目</summary>
+          <ul class="others"><li><h3><a href="https://github.com/ALTERLK/rotation-check" class="">Rotation Check<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></h3><div>对照 gcsim 的五个发布版本，逐帧复现模拟器里修过的问题。 <a href="https://alterlk.github.io/rotation-check/?case=Y1" class="small-ref">交互报告<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></li><li><h3><a href="https://github.com/ALTERLK/market-data-replay" class="">Market Data Replay<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></h3><div>4,887 万笔成交的分钟线重建。实测读到第二次，才抵消建 Parquet 缓存的耗时。 <a href="https://github.com/ALTERLK/market-data-replay/blob/main/docs/benchmark.md#when-is-a-cache-worth-building" class="small-ref">实验结果<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></li><li><h3><a href="https://github.com/ALTERLK/account-review-queue" class="">Account Review Queue<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></h3><div>用合成申请数据，比较同样 4,099 个复核名额下两种模型的选择。 <a href="https://github.com/ALTERLK/account-review-queue/blob/main/artifacts/holdout.csv" class="small-ref">实验结果<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></li><li><h3><a href="https://github.com/ALTERLK/maker-markout" class="">Maker Markout<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></h3><div>一次对冲模拟的成本拆分。少切换七次，改变了扣除费用后的结果。 <a href="https://github.com/ALTERLK/maker-markout/blob/main/docs/positioning.md#what-paid-for-the-small-lead" class="small-ref">实验结果<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div></li><li><h3><a href="https://github.com/ALTERLK/aftermess" class="">Aftermess<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></h3><div>一个 Python 补丁检查实验。最后一轮留出评测漏掉了全部四个已核实的问题，仓库保留了复盘。 </div></li><li><h3><a href="https://github.com/ALTERLK/cc-free" class="">cc-free<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></h3><div>独立的 Claude Code 桌面界面，支持 Windows 和 macOS。需自行准备引擎和模型服务。 </div></li></ul>
+        </details>
+      </section>
+      <section class="index" id="notes">
+        <h2>开发笔记</h2>
+        <ul class="notes"><li><a href="/zh/notes/keelson/"><span class="category">Keelson</span><span>一次 /undo 撤销了什么</span><span aria-hidden="true">→</span></a></li><li><a href="/zh/notes/cortex/"><span class="category">Cortex</span><span>改写之后，下一道题的来源丢了</span><span aria-hidden="true">→</span></a></li><li><a href="/zh/notes/viewtrace/"><span class="category">ViewTrace</span><span>那台没拍下照片的相机</span><span aria-hidden="true">→</span></a></li><li><a href="/zh/notes/deskroute/"><span class="category">DeskRoute</span><span>请求 #489 为什么等了 2.27 秒</span><span aria-hidden="true">→</span></a></li><li><a href="/zh/notes/case-link/"><span class="category">Case Link</span><span>只够复核一对工单，选哪对？</span><span aria-hidden="true">→</span></a></li></ul>
+      </section>
+    </main>
+    <footer>
+      <span><a href="https://github.com/ALTERLK" class="user">ALTERLK</a><span class="sep">/</span><a href="/zh/feed.xml" class="">订阅笔记</a></span>
+      <a href="#top">回到顶部 ↑</a>
+    </footer>
+  </div>
+</body>
+</html>

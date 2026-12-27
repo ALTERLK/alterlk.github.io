@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>When a rewrite loses the right page · Cortex · ALTERLK</title>
+  <meta name="description" content="A retrieval debugger for document search. I can follow a source through four ranking stages and see exactly where it disappeared.">
+  <link rel="canonical" href="https://alterlk.github.io/notes/cortex/">
+  <link rel="alternate" hreflang="en" href="https://alterlk.github.io/notes/cortex/">
+  <link rel="alternate" hreflang="zh-CN" href="https://alterlk.github.io/zh/notes/cortex/">
+  <link rel="alternate" hreflang="x-default" href="https://alterlk.github.io/notes/cortex/">
+  <link rel="alternate" type="application/atom+xml" title="ALTERLK" href="/feed.xml">
+  <link rel="icon" type="image/png" href="/assets/camera.png">
+  <link rel="preload" href="/assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <meta property="og:site_name" content="ALTERLK">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="When a rewrite loses the right page · Cortex · ALTERLK">
+  <meta property="og:url" content="https://alterlk.github.io/notes/cortex/">
+  <meta property="og:description" content="A retrieval debugger for document search. I can follow a source through four ranking stages and see exactly where it disappeared.">
+  <meta property="og:image" content="https://alterlk.github.io/assets/cards/cortex-en.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="When a rewrite loses the right page · Cortex · ALTERLK">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://alterlk.github.io/notes/cortex/","name":"When a rewrite loses the right page · Cortex · ALTERLK","description":"A retrieval debugger for document search. I can follow a source through four ranking stages and see exactly where it disappeared.","inLanguage":"en","image":"https://alterlk.github.io/assets/cards/cortex-en.png","headline":"When a rewrite loses the right page","author":{"@type":"Person","name":"ALTERLK","url":"https://alterlk.github.io/","sameAs":["https://github.com/ALTERLK"]},"datePublished":"2026-12-27","about":{"@type":"SoftwareSourceCode","name":"Cortex","codeRepository":"https://github.com/ALTERLK/cortex"}}</script>
+
+</head>
+<body>
+  <div class="sheet">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <a class="brand" href="/"><img src="/assets/camera.png" width="40" height="40" alt="">ALTERLK</a>
+      <nav aria-label="Main">
+        <a href="/#projects" class="">Projects</a>
+        <a href="/#notes" class="">Notes</a>
+        <a href="https://github.com/ALTERLK" class="github">GitHub<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+        <a class="language" href="/zh/notes/cortex/" lang="zh" hreflang="zh">中文</a>
+      </nav>
+    </header>
+    <main id="main">
+      <article class="note">
+        <p class="crumb"><a href="/#notes" class="">← Notes</a> <span>/</span> Cortex</p>
+        <h1>When a rewrite loses the right page</h1>
+        <p class="lead">“Is that version the OpenAPI version?” In the previous turn, someone had set version=&quot;2.5.0&quot; in FastAPI. Without that context, “that version” could mean several things.</p>
+        <div class="refs"><a href="https://alterlk.github.io/cortex/#q=u044&amp;stage=1" class="">Compare the passages<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/ALTERLK/cortex/blob/main/docs/evaluation.md" class="">Evaluation notes<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+        <div class="copy">
+          <p>The application version is distinct from the OpenAPI version. I knew which FastAPI guide explained this, so I followed the rank of that guide through the recorded run. It was outside the first five twice, fourth after reranking and first after the rewrite.</p>
+          <div class="data" role="region" aria-label="Results" tabindex="0"><table><thead><tr><th scope="col">Question</th><th scope="col">Dense</th><th scope="col">Hybrid</th><th scope="col">Rerank</th><th scope="col">Rewrite</th></tr></thead><tbody><tr><th scope="row">u044 · version</th><td>—</td><td>—</td><td>4</td><td>1</td></tr><tr><th scope="row">u045 · datetime</th><td>1</td><td>1</td><td>1</td><td>—</td></tr></tbody></table></div>
+          <p class="caption">Rank of the first expected source. A dash means none appeared in the top five.</p>
+          <h2>One row further down</h2>
+          <p>The next question asks how datetime values appear in requests and responses. The right page was already first. After rewriting, neither of the accepted source pages appeared in the first five results.</p>
+          <p>I keep these examples together because an aggregate score can rise while a perfectly good result disappears. The table measures retrieval. I still need to read the answer and the cited passage to judge whether a reply was useful.</p>
+          <p><a href="https://alterlk.github.io/cortex/#q=u045&amp;stage=4" class="">Open u045 after rewriting<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></p>
+
+        </div>
+        <p class="source"><a href="https://github.com/ALTERLK/cortex" class="">Source on GitHub<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></p>
+        <div class="next"><span>Next</span><a href="/notes/viewtrace/" class="">The camera that never took a photo →</a></div>
+      </article>
+    </main>
+    <footer>
+      <span><a href="https://github.com/ALTERLK" class="user">ALTERLK</a><span class="sep">/</span><a href="/feed.xml" class="">Atom feed</a></span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </div>
+</body>
+</html>

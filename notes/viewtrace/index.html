@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>The camera that never took a photo · ViewTrace · ALTERLK</title>
+  <meta name="description" content="Two cameras use the same vision model. Each gets four moves. The engine checks each submitted photo against the scene.">
+  <link rel="canonical" href="https://alterlk.github.io/notes/viewtrace/">
+  <link rel="alternate" hreflang="en" href="https://alterlk.github.io/notes/viewtrace/">
+  <link rel="alternate" hreflang="zh-CN" href="https://alterlk.github.io/zh/notes/viewtrace/">
+  <link rel="alternate" hreflang="x-default" href="https://alterlk.github.io/notes/viewtrace/">
+  <link rel="alternate" type="application/atom+xml" title="ALTERLK" href="/feed.xml">
+  <link rel="icon" type="image/png" href="/assets/camera.png">
+  <link rel="preload" href="/assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <meta property="og:site_name" content="ALTERLK">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The camera that never took a photo · ViewTrace · ALTERLK">
+  <meta property="og:url" content="https://alterlk.github.io/notes/viewtrace/">
+  <meta property="og:description" content="Two cameras use the same vision model. Each gets four moves. The engine checks each submitted photo against the scene.">
+  <meta property="og:image" content="https://alterlk.github.io/assets/cards/viewtrace.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="The camera that never took a photo · ViewTrace · ALTERLK">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://alterlk.github.io/notes/viewtrace/","name":"The camera that never took a photo · ViewTrace · ALTERLK","description":"Two cameras use the same vision model. Each gets four moves. The engine checks each submitted photo against the scene.","inLanguage":"en","image":"https://alterlk.github.io/assets/cards/viewtrace.jpg","headline":"The camera that never took a photo","author":{"@type":"Person","name":"ALTERLK","url":"https://alterlk.github.io/","sameAs":["https://github.com/ALTERLK"]},"datePublished":"2026-12-27","about":{"@type":"SoftwareSourceCode","name":"ViewTrace","codeRepository":"https://github.com/ALTERLK/viewtrace"}}</script>
+
+</head>
+<body>
+  <div class="sheet">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <a class="brand" href="/"><img src="/assets/camera.png" width="40" height="40" alt="">ALTERLK</a>
+      <nav aria-label="Main">
+        <a href="/#projects" class="">Projects</a>
+        <a href="/#notes" class="">Notes</a>
+        <a href="https://github.com/ALTERLK" class="github">GitHub<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+        <a class="language" href="/zh/notes/viewtrace/" lang="zh" hreflang="zh">中文</a>
+      </nav>
+    </header>
+    <main id="main">
+      <article class="note">
+        <p class="crumb"><a href="/#notes" class="">← Notes</a> <span>/</span> ViewTrace</p>
+        <h1>The camera that never took a photo</h1>
+        <p class="lead">I have a picture from a camera that never pressed the shutter. The harness saves what the model sees before every decision. A saved view and a submitted photo are two different events.</p>
+        <div class="refs"><a href="https://alterlk.github.io/viewtrace/#case=t066-0&amp;decision=1" class="">Step through the run<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/ALTERLK/viewtrace/blob/main/results/test/paired.csv" class="">All 256 pairs<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+        <div class="copy">
+          <h2>Four decisions in AirSimNH</h2>
+          <p>In run t066-0, both cameras predicted the same box around a parked car. A turned 10° at a time. B projected the centre of the box through the camera model and turned 26.6° horizontally in one move. It also adjusted its pitch.</p>
+          <p>B pressed the shutter on its second move. By the fourth decision, A had a view that passed the engine’s framing check, but the controller exhausted its budget without taking a shot.</p>
+          <div class="data" role="region" aria-label="Results" tabindex="0"><table><thead><tr><th scope="col">Controller</th><th scope="col">Completed</th><th scope="col">Only this one succeeded</th></tr></thead><tbody><tr><th scope="row">Fixed 10° turns</th><td>204 / 256</td><td>2 pairs</td></tr><tr><th scope="row">Projected turns</th><td>232 / 256</td><td>30 pairs</td></tr></tbody></table></div>
+          <h2>A run that went the other way</h2>
+          <p>In t083-3 the projected controller received an empty detection on its third decision. The engine still saw a centred car occupying 521 pixels. The next search used up the remaining opportunity. All 256 pairs came from one map, so I would test other scenes before generalising.</p>
+          <p><a href="https://alterlk.github.io/viewtrace/#case=t083-3&amp;decision=3" class="">Inspect the miss on decision three<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></p>
+          <details class="film">
+          <summary><i aria-hidden="true"></i>Watch the 32-second replay</summary>
+          <video aria-label="Recorded decision frames with captions. 32 seconds, no audio." preload="none" playsinline controls src="/assets/replays/viewtrace-en.mp4"></video>
+          <p class="caption">Recorded decision frames with captions. 32 seconds, no audio.</p>
+        </details>
+        </div>
+        <p class="source"><a href="https://github.com/ALTERLK/viewtrace" class="">Source on GitHub<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></p>
+        <div class="next"><span>Next</span><a href="/notes/deskroute/" class="">The 2.27 seconds behind request #489 →</a></div>
+      </article>
+    </main>
+    <footer>
+      <span><a href="https://github.com/ALTERLK" class="user">ALTERLK</a><span class="sep">/</span><a href="/feed.xml" class="">Atom feed</a></span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </div>
+</body>
+</html>

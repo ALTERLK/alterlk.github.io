@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>请求 #489 为什么等了 2.27 秒 · DeskRoute · ALTERLK</title>
+  <meta name="description" content="给 50 个客服队列做分流。在一张 GPU 上运行两个推理副本，停掉其中一个，追踪需要重试的请求。">
+  <link rel="canonical" href="https://alterlk.github.io/zh/notes/deskroute/">
+  <link rel="alternate" hreflang="en" href="https://alterlk.github.io/notes/deskroute/">
+  <link rel="alternate" hreflang="zh-CN" href="https://alterlk.github.io/zh/notes/deskroute/">
+  <link rel="alternate" hreflang="x-default" href="https://alterlk.github.io/notes/deskroute/">
+  <link rel="alternate" type="application/atom+xml" title="ALTERLK" href="/zh/feed.xml">
+  <link rel="icon" type="image/png" href="/assets/camera.png">
+  <link rel="preload" href="/assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <meta property="og:site_name" content="ALTERLK">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="请求 #489 为什么等了 2.27 秒 · DeskRoute · ALTERLK">
+  <meta property="og:url" content="https://alterlk.github.io/zh/notes/deskroute/">
+  <meta property="og:description" content="给 50 个客服队列做分流。在一张 GPU 上运行两个推理副本，停掉其中一个，追踪需要重试的请求。">
+  <meta property="og:image" content="https://alterlk.github.io/assets/cards/deskroute-zh.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="请求 #489 为什么等了 2.27 秒 · DeskRoute · ALTERLK">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://alterlk.github.io/zh/notes/deskroute/","name":"请求 #489 为什么等了 2.27 秒 · DeskRoute · ALTERLK","description":"给 50 个客服队列做分流。在一张 GPU 上运行两个推理副本，停掉其中一个，追踪需要重试的请求。","inLanguage":"zh-CN","image":"https://alterlk.github.io/assets/cards/deskroute-zh.png","headline":"请求 #489 为什么等了 2.27 秒","author":{"@type":"Person","name":"ALTERLK","url":"https://alterlk.github.io/","sameAs":["https://github.com/ALTERLK"]},"datePublished":"2026-12-27","about":{"@type":"SoftwareSourceCode","name":"DeskRoute","codeRepository":"https://github.com/ALTERLK/deskroute"}}</script>
+
+</head>
+<body>
+  <div class="sheet">
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="mast">
+      <a class="brand" href="/zh/"><img src="/assets/camera.png" width="40" height="40" alt="">ALTERLK</a>
+      <nav aria-label="主导航">
+        <a href="/zh/#projects" class="">项目</a>
+        <a href="/zh/#notes" class="">笔记</a>
+        <a href="https://github.com/ALTERLK" class="github">GitHub<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+        <a class="language" href="/notes/deskroute/" lang="en" hreflang="en">EN</a>
+      </nav>
+    </header>
+    <main id="main">
+      <article class="note">
+        <p class="crumb"><a href="/zh/#notes" class="">← 开发笔记</a> <span>/</span> DeskRoute</p>
+        <h1>请求 #489 为什么等了 2.27 秒</h1>
+        <p class="lead">两次请求只隔了 78 毫秒。后一条已经完成，前一条还在等重试。</p>
+        <div class="refs"><a href="https://alterlk.github.io/deskroute/" class="">打开请求 #489<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/ALTERLK/deskroute/blob/main/reports/continuous.csv" class="">客户端逐条记录<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+        <div class="copy">
+          <p>这次演练里，我在一张 GPU 上开了两个推理副本，每秒送进 12 个请求，中途停掉其中一个。只读校验请求可以转到另一个副本重试一次，仍受原来 10 秒的截止时间限制。</p>
+          <div class="data" role="region" aria-label="结果" tabindex="0"><table><thead><tr><th scope="col">请求</th><th scope="col">到达时间</th><th scope="col">重试</th><th scope="col">客户端耗时</th></tr></thead><tbody><tr><th scope="row">#489</th><td>40.753 秒</td><td>是</td><td>2,267.9 毫秒</td></tr><tr><th scope="row">#490</th><td>40.832 秒</td><td>否</td><td>49.7 毫秒</td></tr></tbody></table></div>
+          <p class="caption">到达时间从演练开始算起。两条请求相隔 78.353 毫秒。</p>
+          <h2>看延迟分位数时容易漏掉什么</h2>
+          <p>1,449 个请求最后都拿到了有效分数，其中三个经过重试。p95 约为 81 毫秒，最慢的请求却等了 2.27 秒。这个结果能说明给定负载下的连续性，推不出服务的吞吐上限。</p>
+          <p>拿到分数也可能分错队列。另一项独立的路由实验里，多调用模型 1,012 次，纠正了 19 个错误，也引入了 16 个新错误。把改判的例子逐条摊开看，才好判断这笔开销值不值。</p>
+          <p><a href="https://alterlk.github.io/deskroute/#routing" class="">查看路由实验<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></p>
+
+        </div>
+        <p class="source"><a href="https://github.com/ALTERLK/deskroute" class="">GitHub 源码<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></p>
+        <div class="next"><span>下一篇</span><a href="/zh/notes/case-link/" class="">只够复核一对工单，选哪对？ →</a></div>
+      </article>
+    </main>
+    <footer>
+      <span><a href="https://github.com/ALTERLK" class="user">ALTERLK</a><span class="sep">/</span><a href="/zh/feed.xml" class="">订阅笔记</a></span>
+      <a href="#top">回到顶部 ↑</a>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>The 2.27 seconds behind request #489 · DeskRoute · ALTERLK</title>
+  <meta name="description" content="A router for 50 support queues. I stopped one of two inference workers on a single GPU and followed the requests that had to retry.">
+  <link rel="canonical" href="https://alterlk.github.io/notes/deskroute/">
+  <link rel="alternate" hreflang="en" href="https://alterlk.github.io/notes/deskroute/">
+  <link rel="alternate" hreflang="zh-CN" href="https://alterlk.github.io/zh/notes/deskroute/">
+  <link rel="alternate" hreflang="x-default" href="https://alterlk.github.io/notes/deskroute/">
+  <link rel="alternate" type="application/atom+xml" title="ALTERLK" href="/feed.xml">
+  <link rel="icon" type="image/png" href="/assets/camera.png">
+  <link rel="preload" href="/assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <meta property="og:site_name" content="ALTERLK">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The 2.27 seconds behind request #489 · DeskRoute · ALTERLK">
+  <meta property="og:url" content="https://alterlk.github.io/notes/deskroute/">
+  <meta property="og:description" content="A router for 50 support queues. I stopped one of two inference workers on a single GPU and followed the requests that had to retry.">
+  <meta property="og:image" content="https://alterlk.github.io/assets/cards/deskroute-en.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="The 2.27 seconds behind request #489 · DeskRoute · ALTERLK">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://alterlk.github.io/notes/deskroute/","name":"The 2.27 seconds behind request #489 · DeskRoute · ALTERLK","description":"A router for 50 support queues. I stopped one of two inference workers on a single GPU and followed the requests that had to retry.","inLanguage":"en","image":"https://alterlk.github.io/assets/cards/deskroute-en.png","headline":"The 2.27 seconds behind request #489","author":{"@type":"Person","name":"ALTERLK","url":"https://alterlk.github.io/","sameAs":["https://github.com/ALTERLK"]},"datePublished":"2026-12-27","about":{"@type":"SoftwareSourceCode","name":"DeskRoute","codeRepository":"https://github.com/ALTERLK/deskroute"}}</script>
+
+</head>
+<body>
+  <div class="sheet">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="mast">
+      <a class="brand" href="/"><img src="/assets/camera.png" width="40" height="40" alt="">ALTERLK</a>
+      <nav aria-label="Main">
+        <a href="/#projects" class="">Projects</a>
+        <a href="/#notes" class="">Notes</a>
+        <a href="https://github.com/ALTERLK" class="github">GitHub<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+        <a class="language" href="/zh/notes/deskroute/" lang="zh" hreflang="zh">中文</a>
+      </nav>
+    </header>
+    <main id="main">
+      <article class="note">
+        <p class="crumb"><a href="/#notes" class="">← Notes</a> <span>/</span> DeskRoute</p>
+        <h1>The 2.27 seconds behind request #489</h1>
+        <p class="lead">Two requests arrived 78 milliseconds apart. The later one finished while the earlier one was still waiting for a retry.</p>
+        <div class="refs"><a href="https://alterlk.github.io/deskroute/" class="">Inspect request #489<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/ALTERLK/deskroute/blob/main/reports/continuous.csv" class="">Client event log<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+        <div class="copy">
+          <p>During this drill, I sent 12 requests a second to two workers on one GPU. I stopped one of them while requests were arriving. The verifier could retry a read-only request once on the other worker, within the original ten-second deadline.</p>
+          <div class="data" role="region" aria-label="Results" tabindex="0"><table><thead><tr><th scope="col">Request</th><th scope="col">Arrival</th><th scope="col">Retried</th><th scope="col">Client time</th></tr></thead><tbody><tr><th scope="row">#489</th><td>40.753 s</td><td>Yes</td><td>2,267.9 ms</td></tr><tr><th scope="row">#490</th><td>40.832 s</td><td>No</td><td>49.7 ms</td></tr></tbody></table></div>
+          <p class="caption">Arrival times are relative to the start of the drill. The unrounded gap is 78.353 ms.</p>
+          <h2>What the percentile left out</h2>
+          <p>All 1,449 requests returned a valid score. Three needed a retry. The 95th percentile was about 81 ms and the slowest request took 2.27 seconds. This run tested continuity under a particular load. It tells me little about maximum throughput.</p>
+          <p>A valid score can still produce a wrong route. In a separate routing study, 1,012 additional model calls corrected 19 mistakes and introduced 16. That trade-off is easier to judge with the changed examples in front of you.</p>
+          <p><a href="https://alterlk.github.io/deskroute/#routing" class="">Review the routing decisions<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></p>
+
+        </div>
+        <p class="source"><a href="https://github.com/ALTERLK/deskroute" class="">Source on GitHub<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></p>
+        <div class="next"><span>Next</span><a href="/notes/case-link/" class="">Which ticket gets a second look? →</a></div>
+      </article>
+    </main>
+    <footer>
+      <span><a href="https://github.com/ALTERLK" class="user">ALTERLK</a><span class="sep">/</span><a href="/feed.xml" class="">Atom feed</a></span>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+  </div>
+</body>
+</html>

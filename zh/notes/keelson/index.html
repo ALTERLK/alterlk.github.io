@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; media-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+  <title>一次 /undo 撤销了什么 · Keelson · ALTERLK</title>
+  <meta name="description" content="给 Windows 做的编码助手。我找了个没初始化 Git 的目录，让它只用 PowerShell 改三个文件。">
+  <link rel="canonical" href="https://alterlk.github.io/zh/notes/keelson/">
+  <link rel="alternate" hreflang="en" href="https://alterlk.github.io/notes/keelson/">
+  <link rel="alternate" hreflang="zh-CN" href="https://alterlk.github.io/zh/notes/keelson/">
+  <link rel="alternate" hreflang="x-default" href="https://alterlk.github.io/notes/keelson/">
+  <link rel="alternate" type="application/atom+xml" title="ALTERLK" href="/zh/feed.xml">
+  <link rel="icon" type="image/png" href="/assets/camera.png">
+  <link rel="preload" href="/assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  <meta property="og:site_name" content="ALTERLK">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="一次 /undo 撤销了什么 · Keelson · ALTERLK">
+  <meta property="og:url" content="https://alterlk.github.io/zh/notes/keelson/">
+  <meta property="og:description" content="给 Windows 做的编码助手。我找了个没初始化 Git 的目录，让它只用 PowerShell 改三个文件。">
+  <meta property="og:image" content="https://alterlk.github.io/assets/cards/keelson-zh.png">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="900">
+  <meta property="og:image:alt" content="一次 /undo 撤销了什么 · Keelson · ALTERLK">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://alterlk.github.io/zh/notes/keelson/","name":"一次 /undo 撤销了什么 · Keelson · ALTERLK","description":"给 Windows 做的编码助手。我找了个没初始化 Git 的目录，让它只用 PowerShell 改三个文件。","inLanguage":"zh-CN","image":"https://alterlk.github.io/assets/cards/keelson-zh.png","headline":"一次 /undo 撤销了什么","author":{"@type":"Person","name":"ALTERLK","url":"https://alterlk.github.io/","sameAs":["https://github.com/ALTERLK"]},"datePublished":"2026-12-27","about":{"@type":"SoftwareSourceCode","name":"Keelson","codeRepository":"https://github.com/ALTERLK/keelson"}}</script>
+
+</head>
+<body>
+  <div class="sheet">
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="mast">
+      <a class="brand" href="/zh/"><img src="/assets/camera.png" width="40" height="40" alt="">ALTERLK</a>
+      <nav aria-label="主导航">
+        <a href="/zh/#projects" class="">项目</a>
+        <a href="/zh/#notes" class="">笔记</a>
+        <a href="https://github.com/ALTERLK" class="github">GitHub<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+        <a class="language" href="/notes/keelson/" lang="en" hreflang="en">EN</a>
+      </nav>
+    </header>
+    <main id="main">
+      <article class="note">
+        <p class="crumb"><a href="/zh/#notes" class="">← 开发笔记</a> <span>/</span> Keelson</p>
+        <h1>一次 /undo 撤销了什么</h1>
+        <p class="lead">改完文件，Agent 想用 git diff 看看自己做了什么。命令报错了。这个目录从来没建过 Git 仓库。</p>
+        <div class="refs"><a href="https://alterlk.github.io/keelson/?lang=zh&amp;trace=04-undo-shell#/console" class="">回放文件改动<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/ALTERLK/keelson/blob/main/demo/traces/04-undo-shell.jsonl" class="">查看原始事件记录<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+        <div class="copy">
+          <p>我想试试，绕过编辑器直接执行命令，撤销还能不能管用。任务很小。数出 stats.py 有多少行，把行数写进报告，复制一份备份，再给原文件加一行注释。Agent 用一次 PowerShell 调用做完了这些事。</p>
+          <div class="data" role="region" aria-label="结果" tabindex="0"><table><thead><tr><th scope="col">文件</th><th scope="col">命令执行后</th><th scope="col">撤销后</th></tr></thead><tbody><tr><th scope="row">build/report.txt</th><td>新建</td><td>移除</td></tr><tr><th scope="row">stats_backup.py</th><td>新建</td><td>移除</td></tr><tr><th scope="row">stats.py</th><td>新增注释</td><td>恢复原文</td></tr></tbody></table></div>
+          <h2>快照存在另一个仓库里</h2>
+          <p>Keelson 在独立的 Git 仓库里管理检查点。开始这一轮之前，它已经给项目文件做过快照。工作目录里的 git diff 虽然失败了，Keelson 仍然能把磁盘上的文件和这份快照逐一比对。</p>
+          <p>到第 21.19 秒，两项测试都通过了。第 23.85 秒，/undo 还原脚本，移除了两个新文件。换成写数据库或把请求发到服务器，文件快照就帮不上忙。批准一条命令之前，我会先看它会影响哪里。</p>
+          <details class="film">
+          <summary><i aria-hidden="true"></i>看 32 秒回放</summary>
+          <video aria-label="原始运行历时 23.85 秒。这里加了说明字幕，全长 32 秒，无声。" preload="none" playsinline controls src="/assets/replays/keelson-zh.mp4"></video>
+          <p class="caption">原始运行历时 23.85 秒。这里加了说明字幕，全长 32 秒，无声。</p>
+        </details>
+        </div>
+        <p class="source"><a href="https://github.com/ALTERLK/keelson" class="">GitHub 源码<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></p>
+        <div class="next"><span>下一篇</span><a href="/zh/notes/cortex/" class="">改写之后，下一道题的来源丢了 →</a></div>
+      </article>
+    </main>
+    <footer>
+      <span><a href="https://github.com/ALTERLK" class="user">ALTERLK</a><span class="sep">/</span><a href="/zh/feed.xml" class="">订阅笔记</a></span>
+      <a href="#top">回到顶部 ↑</a>
+    </footer>
+  </div>
+</body>
+</html>
