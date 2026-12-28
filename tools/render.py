@@ -256,7 +256,7 @@ def article(key,i):
     if 'video' in p:
         clip=f'''<details class="film">
           <summary><i aria-hidden="true"></i>{('Watch the 32-second replay','看 32 秒回放')[i]}</summary>
-          <video aria-label="{p['video'][i]}" preload="none" playsinline controls src="/assets/replays/{key}-{LANGS[i]}.mp4"></video>
+          <video aria-label="{p['video'][i]}" preload="none" playsinline controls poster="/assets/replays/{key}-{LANGS[i]}.jpg" src="/assets/replays/{key}-{LANGS[i]}.mp4"></video>
           <p class="caption">{p['video'][i]}</p>
         </details>'''
     content='\n          '.join(block(q,i) for q in p['blocks'])
