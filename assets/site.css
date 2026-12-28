@@ -111,6 +111,7 @@ footer .user {font-weight:650;color:var(--ink)}
 .crumb {font:14px var(--mono);letter-spacing:-.04em;color:var(--muted);margin-bottom:26px}
 .crumb a {text-decoration:none}
 .note h1 {font-size:clamp(39px,4.2vw,56px);font-weight:640;letter-spacing:-.043em;line-height:1.13;text-wrap:pretty}
+.date {margin-top:16px;font-size:15px;color:var(--muted)}
 .lead {margin:21px 0 22px;font:26px/1.46 var(--serif);letter-spacing:-.023em;color:var(--muted)}
 .refs {display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 26px;padding:16px 0;border-block:1px solid var(--line);font-size:15px}
 .source {display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 26px}

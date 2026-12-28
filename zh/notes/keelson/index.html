@@ -18,6 +18,8 @@
   <link rel="stylesheet" href="/assets/site.css">
   <meta property="og:site_name" content="ALTERLK">
   <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-12-27T21:56:27+08:00">
+  <meta property="article:modified_time" content="2026-12-27T21:56:27+08:00">
   <meta property="og:title" content="一次 /undo 撤销了什么 · Keelson · ALTERLK">
   <meta property="og:url" content="https://alterlk.github.io/zh/notes/keelson/">
   <meta property="og:description" content="给 Windows 做的编码助手。我找了个没初始化 Git 的目录，让它只用 PowerShell 改三个文件。">
@@ -26,7 +28,7 @@
   <meta property="og:image:height" content="900">
   <meta property="og:image:alt" content="一次 /undo 撤销了什么 · Keelson · ALTERLK">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://alterlk.github.io/zh/notes/keelson/","name":"一次 /undo 撤销了什么 · Keelson · ALTERLK","description":"给 Windows 做的编码助手。我找了个没初始化 Git 的目录，让它只用 PowerShell 改三个文件。","inLanguage":"zh-CN","image":"https://alterlk.github.io/assets/cards/keelson-zh.png","headline":"一次 /undo 撤销了什么","author":{"@type":"Person","name":"ALTERLK","url":"https://alterlk.github.io/","sameAs":["https://github.com/ALTERLK"]},"datePublished":"2026-12-27","about":{"@type":"SoftwareSourceCode","name":"Keelson","codeRepository":"https://github.com/ALTERLK/keelson"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://alterlk.github.io/zh/notes/keelson/","name":"一次 /undo 撤销了什么 · Keelson · ALTERLK","description":"给 Windows 做的编码助手。我找了个没初始化 Git 的目录，让它只用 PowerShell 改三个文件。","inLanguage":"zh-CN","image":"https://alterlk.github.io/assets/cards/keelson-zh.png","headline":"一次 /undo 撤销了什么","author":{"@type":"Person","name":"ALTERLK","url":"https://alterlk.github.io/","sameAs":["https://github.com/ALTERLK"]},"datePublished":"2026-12-27T21:56:27+08:00","dateModified":"2026-12-27T21:56:27+08:00","about":{"@type":"SoftwareSourceCode","name":"Keelson","codeRepository":"https://github.com/ALTERLK/keelson"}}</script>
 
 </head>
 <body>
@@ -45,6 +47,7 @@
       <article class="note">
         <p class="crumb"><a href="/zh/#notes" class="">← 开发笔记</a> <span>/</span> Keelson</p>
         <h1>一次 /undo 撤销了什么</h1>
+        <p class="date"><time datetime="2026-12-27">2026 年 12 月 27 日</time></p>
         <p class="lead">改完文件，Agent 想用 git diff 看看自己做了什么。命令报错了。这个目录从来没建过 Git 仓库。</p>
         <div class="refs"><a href="https://alterlk.github.io/keelson/?lang=zh&amp;trace=04-undo-shell#/console" class="">回放文件改动<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a><a href="https://github.com/ALTERLK/keelson/blob/main/demo/traces/04-undo-shell.jsonl" class="">查看原始事件记录<svg class="out" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
         <div class="copy">

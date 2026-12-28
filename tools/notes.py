@@ -3,8 +3,10 @@ GITHUB = 'https://github.com/ALTERLK/'
 PAGES = 'https://alterlk.github.io/'
 
 # Each entry pairs a replay with a primary artifact. Text is English, then Chinese.
+# 'published' is when the note first appeared here, 'updated' when its text last changed.
 PROJECTS = {
     'keelson': {
+        'published': '2026-12-27T21:56:27+08:00',
         'discussion': ('PowerShell', 'en', 'https://github.com/PowerShell/PowerShell/discussions/28694'),
         'name': 'Keelson',
         'stack': 'Python · PowerShell',
@@ -33,6 +35,8 @@ PROJECTS = {
         'video': ('The 23.85-second trace, annotated in 32 seconds. Silent.', '原始运行历时 23.85 秒。这里加了说明字幕，全长 32 秒，无声。'),
     },
     'cortex': {
+        'published': '2026-12-27T21:56:27+08:00',
+        'updated': '2026-12-27T22:11:30+08:00',
         'discussion': ('Qdrant', 'en', 'https://github.com/orgs/qdrant/discussions/12415'),
         'name': 'Cortex',
         'stack': 'Python · Qdrant · TypeScript',
@@ -62,6 +66,8 @@ PROJECTS = {
         'evidence': ('Evaluation notes', '评测方法和限制', 'docs/evaluation.md'),
     },
     'viewtrace': {
+        'published': '2026-12-27T21:56:27+08:00',
+        'updated': '2026-12-27T22:11:30+08:00',
         'discussion': ('AirSim', 'en', 'https://github.com/microsoft/AirSim/discussions/9844'),
         'name': 'ViewTrace',
         'stack': 'Python · C++ · Unreal Engine',
@@ -93,6 +99,8 @@ PROJECTS = {
         'evidence': ('All 256 pairs', '全部 256 组对照', 'results/test/paired.csv'),
     },
     'deskroute': {
+        'published': '2026-12-27T21:56:27+08:00',
+        'updated': '2026-12-27T22:11:30+08:00',
         'discussion': ('Qwen', 'zh', 'https://github.com/QwenLM/Qwen3/discussions/1965'),
         'name':'DeskRoute',
         'stack':'Python · vLLM · Ray',
@@ -122,6 +130,7 @@ PROJECTS = {
         'evidence':('Client event log','客户端逐条记录','reports/continuous.csv'),
     },
     'case-link': {
+        'published': '2026-12-27T21:56:27+08:00',
         'discussion': ('FastAPI', 'en', 'https://github.com/fastapi/fastapi/discussions/17038'),
         'name':'Case Link',
         'stack':'Python · FastAPI · SQLite',

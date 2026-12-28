@@ -1,6 +1,6 @@
 """Render both editions and validate internal navigation using only the standard library."""
+from datetime import date
 from html import escape
-
 from pathlib import Path
 from urllib.parse import urljoin
 from xml.etree import ElementTree
@@ -13,7 +13,6 @@ ROOT = Path(__file__).resolve().parents[1]
 PROFILE = GITHUB.rstrip('/')
 LANGS = ('en', 'zh')
 FILES = {}
-STAMP = '2026-12-27T14:22:40Z'
 
 
 def lang_path(i):
@@ -38,6 +37,15 @@ def preview(key, i):
     if key == 'viewtrace':
         return '/assets/cards/viewtrace.jpg'
     return '/assets/cards/' + key + '-' + LANGS[i] + '.png'
+
+
+def changed(p):
+    return p.get('updated', p['published'])
+
+
+def day(stamp, i):
+    d = date.fromisoformat(stamp[:10])
+    return (f'{d.day} {d:%B} {d.year}', f'{d.year} 年 {d.month} 月 {d.day} 日')[i]
 
 
 def arrow():
@@ -82,9 +90,14 @@ def layout(i, title, desc, key, body):
         'image':canonical(preview(key, i))
     }
     person = {'@type':'Person','name':'ALTERLK','url':PAGES,'sameAs':[PROFILE]}
+    times = ''
     if key:
-        ld.update(headline=PROJECTS[key]['title'][i], author=person, datePublished=STAMP[:10],
-                  about={'@type':'SoftwareSourceCode','name':PROJECTS[key]['name'],'codeRepository':GITHUB+key})
+        p = PROJECTS[key]
+        ld.update(headline=p['title'][i], author=person, datePublished=p['published'], dateModified=changed(p),
+                  about={'@type':'SoftwareSourceCode','name':p['name'],'codeRepository':GITHUB+key})
+        times = f'''
+  <meta property="article:published_time" content="{p['published']}">
+  <meta property="article:modified_time" content="{changed(p)}">'''
     else:
         ld['mainEntity'] = person
     title, desc = escape(title), escape(desc)
@@ -109,7 +122,7 @@ def layout(i, title, desc, key, body):
   <link rel="preload" href="/assets/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
   <meta property="og:site_name" content="ALTERLK">
-  <meta property="og:type" content="{'article' if key else 'website'}">
+  <meta property="og:type" content="{'article' if key else 'website'}">{times}
   <meta property="og:title" content="{title}">
   <meta property="og:url" content="{canonical(path)}">
   <meta property="og:description" content="{desc}">
@@ -250,6 +263,7 @@ def article(key,i):
     body=f'''<article class="note">
         <p class="crumb">{link(lang_path(i)+'#notes',('← Notes','← 开发笔记')[i])} <span>/</span> {p['name']}</p>
         <h1>{escape(heading)}</h1>
+        <p class="date"><time datetime="{p['published'][:10]}">{day(p['published'],i)}</time></p>
         <p class="lead">{escape(p['lead'][i])}</p>
         <div class="refs">{link(demo(key,i),p['label'][i],'',True)}{material}</div>
         <div class="copy">
@@ -269,14 +283,14 @@ def feed(i):
         linkto=canonical(note_path(k,i))
         entries.append(f'''  <entry>
     <id>{linkto}</id><title>{escape(v["title"][i])}</title>
-    <updated>{STAMP}</updated><link href="{linkto}"/>
+    <published>{v["published"]}</published><updated>{changed(v)}</updated><link href="{linkto}"/>
     <link rel="replies" type="text/html" hreflang="{v['discussion'][1]}" href="{v['discussion'][2]}"/>
     <summary>{escape(v["lead"][i])}</summary>
   </entry>''')
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{LANGS[i]}">
   <id>{url}feed.xml</id><title>ALTERLK · {('Notes','开发笔记')[i]}</title>
-  <updated>{STAMP}</updated><author><name>ALTERLK</name></author>
+  <updated>{max(map(changed,PROJECTS.values()))}</updated><author><name>ALTERLK</name></author>
   <link href="{url}feed.xml" rel="self"/><link href="{url}"/>
 {chr(10).join(entries)}
 </feed>
