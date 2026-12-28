@@ -15,8 +15,8 @@ PROJECTS = {
         'label': ('Replay the edit', '回放文件改动'),
         'card': (
             'keelson-{lang}.png',
-            'The question “Can I undo a PowerShell edit?” beside a list of three project files. After /undo, one file is restored and two new files are removed.',
-            '左侧写着“Shell 改的文件，也能撤销吗？”，右侧列出三个项目文件。执行 /undo 后还原 1 个文件，移除 2 个新文件。'),
+            'The Keelson overview page with a recorded shell edit. After one undo, stats.py is restored and the two new files are removed.',
+            'Keelson 概览页上一段命令行改动的录制。撤销一次后，stats.py 恢复原样，两个新文件被移除。'),
         'summary': (
             'A Windows coding agent. I gave it a folder without a Git repository and asked it to make three changes using only PowerShell.',
             '给 Windows 做的编码助手。我找了个没初始化 Git 的目录，让它只用 PowerShell 改三个文件。'),
