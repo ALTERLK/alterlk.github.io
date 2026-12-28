@@ -147,7 +147,7 @@ body:lang(zh-CN),:lang(zh-CN) h1,:lang(zh-CN) h2,:lang(zh-CN) .lead,:lang(zh-CN)
   .intro {margin:42px 0}
   .index {margin-top:52px}
   .pair {gap:7px}
-  .pair figcaption {top:6px;left:6px;font-size:11px}
+  .pair figcaption {top:6px;left:6px;font-size:12px}
   .pair figcaption span:not(:empty) {padding:0 6px}
   .pair figcaption b {height:23px;width:23px}
   .projects li,.others li {grid-template-columns:1fr;gap:12px}
@@ -168,18 +168,18 @@ body:lang(zh-CN),:lang(zh-CN) h1,:lang(zh-CN) h2,:lang(zh-CN) .lead,:lang(zh-CN)
   .intro p {margin-top:13px;font-size:21px;line-height:1.43}
   :lang(zh-CN) .intro h1 {font-size:clamp(29px,8.9vw,42px)}
   :lang(zh-CN) .intro p {font-size:17px;line-height:1.75}
-  .strip {font-size:11.5px;gap:6px;margin:10px 0 18px}
+  .strip {font-size:12px;gap:6px;margin:10px 0 18px}
   .strip .slash {margin:0}
   h2 {font-size:26px}
   .instruction {font-size:15.7px}
   .pair {gap:8px;margin:17px 0 0}
   .pair figure {overflow:visible;display:flex;flex-direction:column;background:none;border-radius:0}
   .pair img {border-radius:2px}
-  .pair figcaption {position:static;display:flex;justify-content:flex-start;background:transparent;color:var(--ink);padding-top:7px;font-size:11px;letter-spacing:-.06em}
+  .pair figcaption {position:static;display:flex;justify-content:flex-start;background:transparent;color:var(--ink);padding-top:7px;letter-spacing:-.06em}
   .pair figcaption b {height:20px;min-width:20px;width:20px;font-size:12px;border-radius:2px}
   .transport {gap:9px}
   #play {min-width:64px;font-size:14px;gap:5px}
-  #status {font-size:11px}
+  #status {font-size:12px}
   .scrub {gap:1px}
   .scrub button {width:34px;min-height:38px}
   .solution {margin-top:5px}
@@ -205,7 +205,6 @@ body:lang(zh-CN),:lang(zh-CN) h1,:lang(zh-CN) h2,:lang(zh-CN) .lead,:lang(zh-CN)
   .language {font-size:13px}
   .pair {gap:6px}
   .pair figcaption span:not(:empty){padding:0 2px 0 5px}
-  .pair figcaption {font-size:10.8px}
   .transport {gap:5px}
   .scrub button{width:31px}
 }
@@ -214,9 +213,6 @@ body:lang(zh-CN),:lang(zh-CN) h1,:lang(zh-CN) h2,:lang(zh-CN) .lead,:lang(zh-CN)
   .mast nav {gap:9px;font-size:12px}
   .brand {font-size:14px;gap:5px}
   .brand img {width:24px;height:24px}
-  .pair figcaption {font-size:10px}
-  .strip {font-size:10.5px}
-  #status {font-size:10px}
   .scrub button {width:29px}
 }
 @media(min-width:820px) and (max-height:900px){.mast{padding-block:15px}.intro{margin:35px 0 38px}.intro h1{font-size:55px}.intro p{margin-top:13px;font-size:24px}.strip{margin:11px 0 15px}.pair{margin-top:17px}.instruction{max-width:770px}.sheet{max-width:935px}}@media print {
