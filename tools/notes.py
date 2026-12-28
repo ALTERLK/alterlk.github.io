@@ -4,6 +4,7 @@ PAGES = 'https://alterlk.github.io/'
 
 # Each entry pairs a replay with a primary artifact. Text is English, then Chinese.
 # 'published' is when the note first appeared here, 'updated' when its text last changed.
+# 'card' is the share picture in assets/cards, a screenshot of the project page, with its description.
 PROJECTS = {
     'keelson': {
         'published': '2026-12-27T21:56:27+08:00',
@@ -12,6 +13,10 @@ PROJECTS = {
         'stack': 'Python · PowerShell',
         'demo': '?lang={lang}&trace=04-undo-shell#/console',
         'label': ('Replay the edit', '回放文件改动'),
+        'card': (
+            'keelson-{lang}.png',
+            'The question “Can I undo a PowerShell edit?” beside a list of three project files. After /undo, one file is restored and two new files are removed.',
+            '左侧写着“Shell 改的文件，也能撤销吗？”，右侧列出三个项目文件。执行 /undo 后还原 1 个文件，移除 2 个新文件。'),
         'summary': (
             'A Windows coding agent. I gave it a folder without a Git repository and asked it to make three changes using only PowerShell.',
             '给 Windows 做的编码助手。我找了个没初始化 Git 的目录，让它只用 PowerShell 改三个文件。'),
@@ -42,6 +47,10 @@ PROJECTS = {
         'stack': 'Python · Qdrant · TypeScript',
         'demo': '#q=u044&stage=1',
         'label': ('Compare the passages', '对照检索片段'),
+        'card': (
+            'cortex.png',
+            'The Cortex retrieval lab on a FastAPI follow-up question. The expected page is missing from the first five results of dense and hybrid search, ranks fourth after reranking and first after query rewriting.',
+            'Cortex 的检索实验页面，题目是一道 FastAPI 追问。标注来源在向量检索和混合检索里没进前五，重排后排第四，改写后排第一。'),
         'summary': (
             'I use Cortex to compare four search configurations on the same question and check the passages behind each answer.',
             '我用 Cortex 对照同一个问题在四种检索配置下的结果，再点开引用核对原文。'),
@@ -73,6 +82,10 @@ PROJECTS = {
         'stack': 'Python · C++ · Unreal Engine',
         'demo': '#case=t066-0&decision=1',
         'label': ('Step through the run', '逐步查看镜头'),
+        'card': (
+            'viewtrace.jpg',
+            'The last frames of both cameras side by side in ViewTrace. The controller with fixed 10° turns ran out of decisions. The one with projected turns took the photo.',
+            'ViewTrace 并排显示两台相机最后的画面。每次固定转 10° 的一方用完了步数，按预测位置转向的一方拍下了照片。'),
         'summary': (
             'Two cameras use the same vision model. Each gets four moves. The engine checks each submitted photo against the scene.',
             '让同一个视觉模型控制两台相机，各有四步机会。提交的照片交给引擎，按场景中实际可见的目标判分。'),
@@ -106,6 +119,10 @@ PROJECTS = {
         'stack':'Python · vLLM · Ray',
         'demo':'',
         'label':('Inspect request #489','打开请求 #489'),
+        'card': (
+            'deskroute.png',
+            'Client latency over two minutes in DeskRoute, on a log scale. Three retried requests took 1.68, 2.27 and 2.05 seconds. The 95th percentile is 81 ms.',
+            'DeskRoute 两分钟内的客户端延迟，纵轴为对数刻度。三个重试过的请求用了 1.68、2.27 和 2.05 秒，p95 为 81 毫秒。'),
         'summary':(
             'A router for 50 support queues. I stopped one of two inference workers on a single GPU and followed the requests that had to retry.',
             '给 50 个客服队列做分流。在一张 GPU 上运行两个推理副本，停掉其中一个，追踪需要重试的请求。'),
@@ -136,6 +153,10 @@ PROJECTS = {
         'stack':'Python · FastAPI · SQLite',
         'demo':'',
         'label':('Review a pair','试着判断一对工单'),
+        'card': (
+            'case-link.png',
+            'The Case Link practice page with two issues to compare. A chart beside them counts the labelled matches that four ranking rules find in 360 reviews.',
+            'Case Link 的练习页面，上面是两张待比较的工单。旁边的图列出四种排序方法在 360 次复核里命中的标注关联数。'),
         'summary':(
             'A queue for reviewing possible duplicates. Maintainers can compare two reports before deciding whether to link them.',
             '给维护者排出一队可能重复的工单。先看两边的现象，再决定要不要关联。'),

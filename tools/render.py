@@ -13,6 +13,10 @@ ROOT = Path(__file__).resolve().parents[1]
 PROFILE = GITHUB.rstrip('/')
 LANGS = ('en', 'zh')
 FILES = {}
+HOME_CARD = (
+    'home-{lang}.png',
+    'Two frames of the same parked car, marked A and B, under the question “Which camera never pressed the shutter?”',
+    '同一辆停在路边的车的两张画面，分别标着 A 和 B，上方写着“哪台相机没按下快门？”')
 
 
 def lang_path(i):
@@ -31,12 +35,8 @@ def demo(key, i):
     return PAGES + key + '/' + PROJECTS[key]['demo'].format(lang=LANGS[i])
 
 
-def preview(key, i):
-    if not key:
-        return '/assets/cards/home-' + LANGS[i] + '.png'
-    if key == 'viewtrace':
-        return '/assets/cards/viewtrace.jpg'
-    return '/assets/cards/' + key + '-' + LANGS[i] + '.png'
+def preview(card, i):
+    return canonical('/assets/cards/' + card[0].format(lang=LANGS[i]))
 
 
 def changed(p):
@@ -82,12 +82,15 @@ def layout(i, title, desc, key, body):
     path = note_path(key, i) if key else lang_path(i)
     counterpart = note_path(key, 1-i) if key else lang_path(1-i)
     root_en, root_zh = (counterpart, path) if zh else (path, counterpart)
+    card = PROJECTS[key]['card'] if key else HOME_CARD
+    img = preview(card, i)
+    width, height = (1600, 900) if key else (1280, 640)
     ld = {
         '@context':'https://schema.org',
         '@type':'Article' if key else 'ProfilePage',
         'url':canonical(path), 'name':title, 'description':desc,
         'inLanguage':'zh-CN' if zh else 'en',
-        'image':canonical(preview(key, i))
+        'image':img
     }
     person = {'@type':'Person','name':'ALTERLK','url':PAGES,'sameAs':[PROFILE]}
     times = ''
@@ -101,7 +104,6 @@ def layout(i, title, desc, key, body):
     else:
         ld['mainEntity'] = person
     title, desc = escape(title), escape(desc)
-    img = canonical(preview(key, i))
     javascript = '<script src="/assets/replay.js" defer></script>' if not key else ''
     return f'''<!doctype html>
 <html lang="{'zh-CN' if zh else 'en'}" id="top">
@@ -127,9 +129,9 @@ def layout(i, title, desc, key, body):
   <meta property="og:url" content="{canonical(path)}">
   <meta property="og:description" content="{desc}">
   <meta property="og:image" content="{img}">
-  <meta property="og:image:width" content="{'1280' if not key or key=='viewtrace' else '1600'}">
-  <meta property="og:image:height" content="{'640' if not key or key=='viewtrace' else '900'}">
-  <meta property="og:image:alt" content="{title}">
+  <meta property="og:image:width" content="{width}">
+  <meta property="og:image:height" content="{height}">
+  <meta property="og:image:alt" content="{escape(card[1+i])}">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False, separators=(',',':'))}</script>
   {javascript}
