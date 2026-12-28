@@ -46,7 +46,7 @@ svg.out {display:inline-block;width:.79em;height:.79em;stroke:currentColor;strok
 h1 {font:650 clamp(43px,5.3vw,67px)/1.08 var(--sans);letter-spacing:-.051em;text-wrap:balance}
 .intro p {max-width:705px;margin-top:19px;font:400 clamp(21px,2.2vw,26px)/1.46 var(--serif);letter-spacing:-.022em;text-wrap:pretty}
 .intro a{white-space:nowrap}.intro a,.copy a,.solution p a,.source a,.refs a {color:var(--rust)}
-:lang(zh-CN) .intro h1 {font-weight:640;letter-spacing:-.048em}
+:lang(zh-CN) .intro h1 {font-weight:640}
 :lang(zh-CN) .intro p {max-width:27em;font:400 21px/1.8 var(--sans);letter-spacing:.008em}
 .camera {border-top:1.5px solid var(--ink)}
 .strip {display:flex;justify-content:space-between;font:13px/1.4 var(--mono);letter-spacing:-.025em;color:var(--muted);margin:13px 0 23px;gap:20px}
@@ -133,8 +133,11 @@ thead th {font:500 14px/1.5 var(--sans);color:var(--muted)}
 .next {margin:52px 0 10px;display:flex;justify-content:space-between;gap:20px;align-items:baseline;border-top:1px solid var(--line);padding-top:20px}
 .next span {color:var(--muted);flex:none}
 .next a {font:21px/1.3 var(--serif)}
-:lang(zh-CN) .note h1 {line-height:1.28;letter-spacing:-.034em}
-:lang(zh-CN) .lead {font:21px/1.73 var(--sans);letter-spacing:0}
+/* The negative tracking above is for Latin letters. Chinese characters already fill their square. */
+body:lang(zh-CN),:lang(zh-CN) h1,:lang(zh-CN) h2,:lang(zh-CN) .lead,:lang(zh-CN) .crumb,:lang(zh-CN) td,:lang(zh-CN) th,
+:lang(zh-CN) .notes span:nth-child(2),:lang(zh-CN) #status,:lang(zh-CN) .pair figcaption {letter-spacing:0}
+:lang(zh-CN) .note h1 {line-height:1.28}
+:lang(zh-CN) .lead {font:21px/1.73 var(--sans)}
 :lang(zh-CN) .notes span:nth-child(2),:lang(zh-CN) .next a {font:18px/1.6 var(--sans)}
 :lang(zh-CN) .copy p,:lang(zh-CN) .synopsis p,:lang(zh-CN) .instruction {letter-spacing:.006em;line-height:1.85}
 @media(max-width:760px) {
