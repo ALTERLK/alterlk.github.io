@@ -136,7 +136,8 @@ thead th {font:500 14px/1.5 var(--sans);color:var(--muted)}
 /* The negative tracking above is for Latin letters. Chinese characters already fill their square. */
 body:lang(zh-CN),:lang(zh-CN) h1,:lang(zh-CN) h2,:lang(zh-CN) .lead,:lang(zh-CN) .crumb,:lang(zh-CN) td,:lang(zh-CN) th,
 :lang(zh-CN) .notes span:nth-child(2),:lang(zh-CN) #status,:lang(zh-CN) .pair figcaption {letter-spacing:0}
-:lang(zh-CN) .note h1 {line-height:1.28}
+:lang(zh-CN) .note h1 {font-size:clamp(36px,3.6vw,48px);line-height:1.28}
+:lang(zh-CN) h1,:lang(zh-CN) h2 {word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
 :lang(zh-CN) .lead {font:21px/1.73 var(--sans)}
 :lang(zh-CN) .notes span:nth-child(2),:lang(zh-CN) .next a {font:18px/1.6 var(--sans)}
 :lang(zh-CN) .copy p,:lang(zh-CN) .synopsis p,:lang(zh-CN) .instruction {letter-spacing:.006em;line-height:1.85}
@@ -166,7 +167,7 @@ body:lang(zh-CN),:lang(zh-CN) h1,:lang(zh-CN) h2,:lang(zh-CN) .lead,:lang(zh-CN)
   .intro {margin:36px 0 38px}
   .intro h1 {font-size:clamp(33px,9.6vw,46px)}
   .intro p {margin-top:13px;font-size:21px;line-height:1.43}
-  :lang(zh-CN) .intro h1 {font-size:clamp(29px,8.9vw,42px)}
+  :lang(zh-CN) .intro h1 {font-size:clamp(25px,8vw,42px)}
   :lang(zh-CN) .intro p {font-size:17px;line-height:1.75}
   .strip {font-size:12px;gap:6px;margin:10px 0 18px}
   .strip .slash {margin:0}
@@ -185,6 +186,7 @@ body:lang(zh-CN),:lang(zh-CN) h1,:lang(zh-CN) h2,:lang(zh-CN) .lead,:lang(zh-CN)
   .solution {margin-top:5px}
   .note {margin-top:34px}
   .note h1 {font-size:35px}
+  :lang(zh-CN) .note h1 {font-size:32px}
   .crumb {font-size:13px;margin-bottom:21px}
   .lead {font-size:22px}
   :lang(zh-CN) .lead {font-size:18px}
@@ -214,6 +216,7 @@ body:lang(zh-CN),:lang(zh-CN) h1,:lang(zh-CN) h2,:lang(zh-CN) .lead,:lang(zh-CN)
   .brand {font-size:14px;gap:5px}
   .brand img {width:24px;height:24px}
   .scrub button {width:29px}
+  :lang(zh-CN) .note h1 {font-size:28px}
 }
 @media(min-width:820px) and (max-height:900px){.mast{padding-block:15px}.intro{margin:35px 0 38px}.intro h1{font-size:55px}.intro p{margin-top:13px;font-size:24px}.strip{margin:11px 0 15px}.pair{margin-top:17px}.instruction{max-width:770px}.sheet{max-width:935px}}@media print {
   :root {--paper:white;--ink:#101010;--muted:#383838;--rust:#111;--line:#aaa}
